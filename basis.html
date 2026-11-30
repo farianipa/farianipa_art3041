@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Shared Block — 35mm Field Diary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkroom: '#11100E',
+            darkroomSoft: '#171513',
+            cream: '#EAE4DA',
+            creamNote: '#9E978D',
+            stoneMuted: '#7D766C',
+            amberTimestamp: '#C86D51',
+            kodakAmber: '#C89B6E',
+            filmEdge: '#25221E'
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-darkroom: #11100E;
+      --ink-cream: #EAE4DA;
+      --accent-terracotta: #C86D51;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-darkroom);
+      color: var(--ink-cream);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Organic 35mm Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      animation: grainDance 0.4s steps(2) infinite;
+    }
+
+    @keyframes grainDance {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-1.5%, 1%); }
+      50% { transform: translate(1%, -1.5%); }
+      75% { transform: translate(-1%, -1%); }
+      100% { transform: translate(1.5%, 1%); }
+    }
+
+    /* Soft Darkroom Edge Vignette */
+    .darkroom-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      background: radial-gradient(circle at center, transparent 66%, rgba(10, 9, 8, 0.5) 100%);
+    }
+
+    /* Gentle Fade-and-Rise Scroll Choreography */
+    .essay-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .essay-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Warm Halation & Inner Film Vignette on 35mm Frames */
+    .frame-halation {
+      box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.85), 0 0 32px rgba(200, 109, 81, 0.05);
+    }
+
+    .frame-inner-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 36px rgba(10, 9, 8, 0.38);
+      z-index: 15;
+    }
+
+    /* Subtle Handheld Ken Burns Drift for Uploaded Still Photographs */
+    @keyframes kenBurnsDriftA {
+      0%   { transform: scale(1.015) translate(0%, 0%); }
+      50%  { transform: scale(1.06) translate(-0.9%, -0.6%); }
+      100% { transform: scale(1.015) translate(0%, 0%); }
+    }
+
+    @keyframes kenBurnsDriftB {
+      0%   { transform: scale(1.02) translate(-0.6%, 0.4%); }
+      50%  { transform: scale(1.065) translate(0.7%, -0.5%); }
+      100% { transform: scale(1.02) translate(-0.6%, 0.4%); }
+    }
+
+    .ken-burns-a {
+      animation: kenBurnsDriftA 24s ease-in-out infinite;
+    }
+
+    .ken-burns-b {
+      animation: kenBurnsDriftB 27s ease-in-out infinite;
+    }
+
+    /* 35mm Warm Emulsion Color Grade on Uploaded Media */
+    .emulsion-grade {
+      filter: contrast(1.03) saturate(1.05) sepia(0.05);
+    }
+
+    /* Dropzone Drag-Over Highlight */
+    .drop-active {
+      border-color: #C86D51 !important;
+      background-color: rgba(200, 109, 81, 0.07) !important;
+    }
+
+    /* Editable Text Subtle Focus Treatment */
+    [contenteditable="true"] {
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    body:not(.preview-mode) [contenteditable="true"]:hover {
+      border-bottom-color: rgba(200, 109, 81, 0.4);
+    }
+
+    body:not(.preview-mode) [contenteditable="true"]:focus {
+      border-bottom-color: #C86D51;
+      background-color: rgba(234, 228, 218, 0.04);
+      border-radius: 2px;
+    }
+
+    /* Preview Mode: Hides Edit Controls, Placeholders Badges & Dashed Borders */
+    body.preview-mode .edit-only {
+      display: none !important;
+    }
+
+    body.preview-mode .media-slot {
+      cursor: default;
+      border-style: solid;
+      border-color: rgba(37, 34, 30, 0.55);
+    }
+
+    body.preview-mode .media-slot-empty-ui {
+      opacity: 0.22;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #11100E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #25221E;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7D766C;
+    }
+  </style>
+</head>
+<body class="bg-darkroom text-cream font-sans selection:bg-amberTimestamp/80 selection:text-cream">
+
+  <!-- Organic 35mm Grain & Lens Vignette -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="darkroom-vignette" aria-hidden="true"></div>
+
+  <!-- Hairline Top Reading Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-[1.5px] z-50 bg-filmEdge/50 pointer-events-none">
+    <div id="reading-thread" class="h-full bg-amberTimestamp/85 transition-all duration-150 ease-out" style="width: 0%;"></div>
+  </div>
+
+  <!-- Minimal Floating Top-Right Bar: Preview Mode & Reset -->
+  <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 flex items-center gap-2">
+    <button id="clear-all-btn" type="button"
+      class="edit-only hidden px-3 py-1.5 rounded-full bg-darkroom/85 backdrop-blur-md border border-filmEdge hover:border-stoneMuted text-stoneMuted hover:text-cream font-mono text-[10px] tracking-[0.16em] uppercase transition-colors cursor-pointer">
+      Reset
+    </button>
+
+    <button id="preview-toggle" type="button" aria-pressed="false"
+      class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-darkroom/85 backdrop-blur-md border border-filmEdge hover:border-stoneMuted text-creamNote hover:text-cream font-mono text-[10px] tracking-[0.16em] uppercase transition-all cursor-pointer shadow-lg">
+      <span id="preview-dot" class="w-1.5 h-1.5 rounded-full bg-amberTimestamp transition-colors"></span>
+      <span id="preview-label">Preview Mode</span>
+    </button>
+  </div>
+
+  <!-- CONTINUOUS SINGLE-PIECE MONOGRAPH ESSAY -->
+  <article class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 md:px-14">
+
+    <!-- MINIMAL COMPACT OPENING HEADER -->
+    <header class="pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-stoneMuted mb-3">
+        35MM FIELD DIARY · NYC
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-cream mb-2.5">
+        The Shared Block
+      </h1>
+
+      <p class="font-sans text-sm sm:text-[15px] font-light text-creamNote tracking-wide max-w-xl">
+        Nine everyday moments of connection across the five boroughs.
+      </p>
+    </header>
+
+    <!-- CONTINUOUS STREAM OF 9 INTERACTIVE 35MM FRAMES -->
+    <main id="essay-stream" class="pb-24 sm:pb-36 space-y-24 sm:space-y-36">
+      <!-- Populated dynamically with the 9-slot monograph layout -->
+    </main>
+
+    <!-- WHISPER-QUIET COLOPHON FOOTER -->
+    <footer class="pt-12 pb-20 border-t border-filmEdge/60 essay-reveal">
+      <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] uppercase text-stoneMuted">
+        <span>THE SHARED BLOCK · 35MM</span>
+        <span>FIVE BOROUGHS · 07:12 AM — 10:45 PM</span>
+      </div>
+    </footer>
+  </article>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-darkroomSoft/95 border border-filmEdge text-creamNote font-mono text-[11px] tracking-wide shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+
+  <script>
+    /**
+     * THE SHARED BLOCK — 9-Slot 35mm Monograph Foundation
+     * Understated metadata, delicate titles, and crisp 1-line captions so photography leads.
+     */
+    const SLOTS = [
+      {
+        id: 'slot-01',
+        num: '01',
+        meta: '07:12 AM · ROOSEVELT AVE, QUEENS',
+        title: 'First Train',
+        ratioTag: '16:9 WIDE · PHOTO OR LOOP',
+        note: 'Coffee steam and overlapping morning greetings before the stairs.'
+      },
+      {
+        id: 'slot-02',
+        num: '02',
+        meta: '09:40 AM · CANAL ST, MANHATTAN',
+        title: 'Market Hands',
+        ratioTag: '4:5 PORTRAIT · PHOTO',
+        note: 'Choosing greens together at the sidewalk stand.'
+      },
+      {
+        id: 'slot-03',
+        num: '03',
+        meta: '11:15 AM · NOSTRAND AVE, BROOKLYN',
+        title: 'Corner Laugh',
+        ratioTag: '4:5 PORTRAIT · PHOTO',
+        note: 'Two neighbors catching up outside the bodega.'
+      },
+      {
+        id: 'slot-04',
+        num: '04',
+        meta: '01:30 PM · WASHINGTON SQ PARK',
+        title: 'Midday Circle',
+        ratioTag: '16:9 WIDE · PHOTO OR LOOP',
+        note: 'Strangers gathered around a bench game in the afternoon sun.'
+      },
+      {
+        id: 'slot-05',
+        num: '05',
+        meta: '03:05 PM · SUNSET PARK, BROOKLYN',
+        title: 'Stoop Afternoon',
+        ratioTag: '4:5 PORTRAIT · PHOTO',
+        note: 'Braiding hair on the front steps while kids bike past.'
+      },
+      {
+        id: 'slot-06',
+        num: '06',
+        meta: '05:20 PM · ARTHUR AVE, THE BRONX',
+        title: 'After School',
+        ratioTag: '3:2 LANDSCAPE · PHOTO',
+        note: 'Shared ices and loud stories along the curb.'
+      },
+      {
+        id: 'slot-07',
+        num: '07',
+        meta: '06:10 PM · Q TRAIN OVER MANHATTAN BRIDGE',
+        title: 'Golden Crossing',
+        ratioTag: '4:5 PORTRAIT · PHOTO',
+        note: 'Late sun cutting across tired, smiling commuters.'
+      },
+      {
+        id: 'slot-08',
+        num: '08',
+        meta: '08:05 PM · ST. MARKS PL, EAST VILLAGE',
+        title: 'Sidewalk Glow',
+        ratioTag: '16:9 WIDE · PHOTO',
+        note: 'Friends lingering outside a warm storefront at dusk.'
+      },
+      {
+        id: 'slot-09',
+        num: '09',
+        meta: '10:45 PM · 125TH ST, HARLEM',
+        title: 'Last Stop',
+        ratioTag: '4:5 PORTRAIT · PHOTO',
+        note: 'One last conversation under the corner deli light.'
+      }
+    ];
+
+    const slotMediaUrls = {};
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function updateResetVisibility() {
+      const count = Object.keys(slotMediaUrls).length;
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      if (clearAllBtn) {
+        clearAllBtn.classList.toggle('hidden', count === 0);
+      }
+    }
+
+    /**
+     * Generates a tactile 35mm film frame with corner crop marks and quiet upload prompt
+     */
+    function createMediaFrameHTML(slot, aspectClass, driftVariant = 'ken-burns-a') {
+      return `
+        <div class="media-slot group relative rounded-[3px] overflow-hidden border border-dashed border-filmEdge hover:border-stoneMuted/80 bg-darkroomSoft frame-halation frame-inner-vignette transition-colors cursor-pointer ${aspectClass}"
+             data-slot-id="${slot.id}"
+             data-drift="${driftVariant}"
+             tabindex="0"
+             role="button"
+             aria-label="Add photo or video for Frame ${slot.num}: ${slot.title}">
+
+          <input type="file"
+                 accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm"
+                 class="slot-file-input hidden" />
+
+          <!-- Subtle Corner Crop Marks -->
+          <span class="pointer-events-none absolute top-3 left-3 z-20 w-2.5 h-2.5 border-t border-l border-cream/25"></span>
+          <span class="pointer-events-none absolute top-3 right-3 z-20 w-2.5 h-2.5 border-t border-r border-cream/25"></span>
+          <span class="pointer-events-none absolute bottom-3 left-3 z-20 w-2.5 h-2.5 border-b border-l border-cream/25"></span>
+          <span class="pointer-events-none absolute bottom-3 right-3 z-20 w-2.5 h-2.5 border-b border-r border-cream/25"></span>
+
+          <!-- Hover Replace / Clear Controls -->
+          <div class="slot-actions edit-only hidden absolute top-3.5 right-3.5 z-30 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+            <button type="button" class="replace-btn px-2.5 py-1 rounded bg-darkroom/85 hover:bg-amberTimestamp text-cream font-mono text-[9px] tracking-[0.16em] uppercase border border-filmEdge transition-colors cursor-pointer">
+              Replace
+            </button>
+            <button type="button" class="clear-btn px-2.5 py-1 rounded bg-darkroom/85 hover:bg-stone-800 text-creamNote hover:text-cream font-mono text-[9px] tracking-[0.16em] uppercase border border-filmEdge transition-colors cursor-pointer">
+              Clear
+            </button>
+          </div>
+
+          <!-- Quiet Darkroom Placeholder UI -->
+          <div class="media-slot-empty-ui absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center select-none transition-opacity">
+            <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-stoneMuted mb-2">
+              ${slot.num} · ${slot.ratioTag}
+            </span>
+            <span class="edit-only font-sans text-xs text-creamNote/80 group-hover:text-cream transition-colors">
+              + Add photo or loop
+            </span>
+          </div>
+
+          <!-- Container where uploaded <img> or <video> is mounted -->
+          <div class="slot-media-stage absolute inset-0 z-10 hidden overflow-hidden bg-darkroom"></div>
+        </div>
+      `;
+    }
+
+    /**
+     * Generates the quiet, monograph-style caption footer beneath a frame
+     */
+    function createQuietCaptionHTML(slot) {
+      return `
+        <div class="mt-3.5 space-y-1">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 contenteditable="true" class="font-display italic text-[19px] sm:text-[21px] font-normal text-cream leading-snug">
+              ${slot.title}
+            </h2>
+            <span contenteditable="true" class="font-mono text-[10px] tracking-[0.18em] uppercase text-stoneMuted">
+              ${slot.meta}
+            </span>
+          </div>
+          <p contenteditable="true" class="font-sans text-[13px] font-normal leading-relaxed text-creamNote">
+            ${slot.note}
+          </p>
+        </div>
+      `;
+    }
+
+    /**
+     * Build the 9-Slot Monograph Stream with generous negative space & only 2 single-line pauses
+     */
+    function buildEssayStream() {
+      const stream = document.getElementById('essay-stream');
+
+      // 1. FRAME 01 — Opening Wide (16:9)
+      const sec1 = document.createElement('section');
+      sec1.className = 'essay-reveal';
+      sec1.innerHTML = `
+        ${createMediaFrameHTML(SLOTS[0], 'aspect-[16/10] sm:aspect-[16/9]', 'ken-burns-a')}
+        ${createQuietCaptionHTML(SLOTS[0])}
+      `;
+      stream.appendChild(sec1);
+
+      // 2. FRAMES 02 & 03 — Paired 4:5 Portrait Frames
+      const sec23 = document.createElement('section');
+      sec23.className = 'essay-reveal';
+      sec23.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div>
+            ${createMediaFrameHTML(SLOTS[1], 'aspect-[4/5]', 'ken-burns-b')}
+            ${createQuietCaptionHTML(SLOTS[1])}
+          </div>
+          <div class="md:mt-16">
+            ${createMediaFrameHTML(SLOTS[2], 'aspect-[4/5]', 'ken-burns-a')}
+            ${createQuietCaptionHTML(SLOTS[2])}
+          </div>
+        </div>
+      `;
+      stream.appendChild(sec23);
+
+      // Whisper-Quiet Observational Pause 1
+      const pause1 = document.createElement('aside');
+      pause1.className = 'essay-reveal py-4 text-center';
+      pause1.innerHTML = `
+        <p contenteditable="true" class="font-display italic text-lg sm:text-xl text-stoneMuted font-normal tracking-wide">
+          “A city measured in shared glances.”
+        </p>
+      `;
+      stream.appendChild(pause1);
+
+      // 3. FRAME 04 — Midday Wide (16:9)
+      const sec4 = document.createElement('section');
+      sec4.className = 'essay-reveal';
+      sec4.innerHTML = `
+        ${createMediaFrameHTML(SLOTS[3], 'aspect-[16/10] sm:aspect-[16/9]', 'ken-burns-b')}
+        ${createQuietCaptionHTML(SLOTS[3])}
+      `;
+      stream.appendChild(sec4);
+
+      // 4. FRAME 05 — Offset Solo Portrait (4:5)
+      const sec5 = document.createElement('section');
+      sec5.className = 'essay-reveal';
+      sec5.innerHTML = `
+        <div class="max-w-md mx-auto md:ml-[12%] md:mr-auto">
+          ${createMediaFrameHTML(SLOTS[4], 'aspect-[4/5]', 'ken-burns-a')}
+          ${createQuietCaptionHTML(SLOTS[4])}
+        </div>
+      `;
+      stream.appendChild(sec5);
+
+      // 5. FRAMES 06 & 07 — Golden Hour Asymmetric Pair (3:2 Left + 4:5 Right)
+      const sec67 = document.createElement('section');
+      sec67.className = 'essay-reveal';
+      sec67.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <div class="lg:col-span-7">
+            ${createMediaFrameHTML(SLOTS[5], 'aspect-[3/2]', 'ken-burns-b')}
+            ${createQuietCaptionHTML(SLOTS[5])}
+          </div>
+          <div class="lg:col-span-5 lg:mt-16">
+            ${createMediaFrameHTML(SLOTS[6], 'aspect-[4/5]', 'ken-burns-a')}
+            ${createQuietCaptionHTML(SLOTS[6])}
+          </div>
+        </div>
+      `;
+      stream.appendChild(sec67);
+
+      // Whisper-Quiet Observational Pause 2
+      const pause2 = document.createElement('aside');
+      pause2.className = 'essay-reveal py-4 text-center';
+      pause2.innerHTML = `
+        <p contenteditable="true" class="font-display italic text-lg sm:text-xl text-stoneMuted font-normal tracking-wide">
+          “Eight million separate routes, crossing on the same block.”
+        </p>
+      `;
+      stream.appendChild(pause2);
+
+      // 6. FRAME 08 — Blue Hour Wide (16:9)
+      const sec8 = document.createElement('section');
+      sec8.className = 'essay-reveal';
+      sec8.innerHTML = `
+        ${createMediaFrameHTML(SLOTS[7], 'aspect-[16/10] sm:aspect-[16/9]', 'ken-burns-b')}
+        ${createQuietCaptionHTML(SLOTS[7])}
+      `;
+      stream.appendChild(sec8);
+
+      // 7. FRAME 09 — Closing Solo Portrait (4:5)
+      const sec9 = document.createElement('section');
+      sec9.className = 'essay-reveal';
+      sec9.innerHTML = `
+        <div class="max-w-md mx-auto md:mr-[12%] md:ml-auto">
+          ${createMediaFrameHTML(SLOTS[8], 'aspect-[4/5]', 'ken-burns-a')}
+          ${createQuietCaptionHTML(SLOTS[8])}
+        </div>
+      `;
+      stream.appendChild(sec9);
+    }
+
+    /**
+     * Mounts an uploaded image or video file into a 35mm slot
+     */
+    function mountFileToSlot(slotEl, file) {
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
+      const isImage = file.type.startsWith('image/');
+
+      if (!isVideo && !isImage) {
+        showToast('Choose an image (JPG, PNG, WEBP) or video (MP4, MOV, WEBM).');
+        return;
+      }
+
+      const slotId = slotEl.dataset.slotId;
+      const driftClass = slotEl.dataset.drift || 'ken-burns-a';
+      const stage = slotEl.querySelector('.slot-media-stage');
+      const emptyUi = slotEl.querySelector('.media-slot-empty-ui');
+      const actions = slotEl.querySelector('.slot-actions');
+
+      if (slotMediaUrls[slotId]) {
+        URL.revokeObjectURL(slotMediaUrls[slotId]);
+      }
+
+      const url = URL.createObjectURL(file);
+      slotMediaUrls[slotId] = url;
+
+      stage.innerHTML = '';
+
+      if (isVideo) {
+        const video = document.createElement('video');
+        video.src = url;
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.className = 'w-full h-full object-cover emulsion-grade';
+        stage.appendChild(video);
+        video.play().catch(() => {});
+      } else {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = `Frame ${slotId}`;
+        img.className = `w-full h-full object-cover emulsion-grade ${driftClass}`;
+        stage.appendChild(img);
+      }
+
+      slotEl.classList.remove('border-dashed');
+      slotEl.classList.add('border-solid');
+      emptyUi.classList.add('hidden');
+      stage.classList.remove('hidden');
+      actions.classList.remove('hidden');
+
+      updateResetVisibility();
+      showToast(`Frame ${slotId.replace('slot-', '')} updated`);
+    }
+
+    /**
+     * Clears media from a 35mm slot back to its placeholder state
+     */
+    function clearSlot(slotEl) {
+      const slotId = slotEl.dataset.slotId;
+      const stage = slotEl.querySelector('.slot-media-stage');
+      const emptyUi = slotEl.querySelector('.media-slot-empty-ui');
+      const actions = slotEl.querySelector('.slot-actions');
+      const fileInput = slotEl.querySelector('.slot-file-input');
+
+      if (slotMediaUrls[slotId]) {
+        URL.revokeObjectURL(slotMediaUrls[slotId]);
+        delete slotMediaUrls[slotId];
+      }
+
+      stage.innerHTML = '';
+      stage.classList.add('hidden');
+      emptyUi.classList.remove('hidden');
+      actions.classList.add('hidden');
+      slotEl.classList.add('border-dashed');
+      if (fileInput) fileInput.value = '';
+
+      updateResetVisibility();
+    }
+
+    /**
+     * Wire up click-to-upload, drag-and-drop, replace/clear controls, and Preview Mode
+     */
+    function initInteractiveSlots() {
+      document.querySelectorAll('.media-slot').forEach((slotEl) => {
+        const fileInput = slotEl.querySelector('.slot-file-input');
+        const replaceBtn = slotEl.querySelector('.replace-btn');
+        const clearBtn = slotEl.querySelector('.clear-btn');
+
+        slotEl.addEventListener('click', (e) => {
+          if (document.body.classList.contains('preview-mode')) return;
+          if (e.target.closest('.replace-btn') || e.target.closest('.clear-btn')) return;
+          const hasMedia = !slotEl.querySelector('.slot-media-stage').classList.contains('hidden');
+          if (!hasMedia) {
+            fileInput.click();
+          }
+        });
+
+        slotEl.addEventListener('keydown', (e) => {
+          if (document.body.classList.contains('preview-mode')) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInput.click();
+          }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            mountFileToSlot(slotEl, e.target.files[0]);
+          }
+        });
+
+        replaceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          fileInput.click();
+        });
+
+        clearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearSlot(slotEl);
+          showToast('Frame cleared');
+        });
+
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          slotEl.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!document.body.classList.contains('preview-mode')) {
+              slotEl.classList.add('drop-active');
+            }
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((evtName) => {
+          slotEl.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            slotEl.classList.remove('drop-active');
+          });
+        });
+
+        slotEl.addEventListener('drop', (e) => {
+          if (document.body.classList.contains('preview-mode')) return;
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files[0]) {
+            mountFileToSlot(slotEl, files[0]);
+          }
+        });
+      });
+
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', () => {
+          document.querySelectorAll('.media-slot').forEach((slotEl) => clearSlot(slotEl));
+          showToast('All frames reset');
+        });
+      }
+
+      const previewToggle = document.getElementById('preview-toggle');
+      const previewLabel = document.getElementById('preview-label');
+      const previewDot = document.getElementById('preview-dot');
+
+      previewToggle.addEventListener('click', () => {
+        const isPreview = document.body.classList.toggle('preview-mode');
+        previewToggle.setAttribute('aria-pressed', String(isPreview));
+        previewLabel.textContent = isPreview ? 'Edit Mode' : 'Preview Mode';
+
+        document.querySelectorAll('[contenteditable]').forEach((el) => {
+          el.setAttribute('contenteditable', String(!isPreview));
+        });
+
+        if (isPreview) {
+          previewDot.classList.remove('bg-amberTimestamp');
+          previewDot.classList.add('bg-creamNote');
+          showToast('Preview Mode');
+        } else {
+          previewDot.classList.add('bg-amberTimestamp');
+          previewDot.classList.remove('bg-creamNote');
+          showToast('Edit Mode');
+        }
+      });
+    }
+
+    /**
+     * Initialize Scroll Reveals & Hairline Top Reading Progress Indicator
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      buildEssayStream();
+      initInteractiveSlots();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { rootMargin: '80px 0px 80px 0px', threshold: 0.05 }
+      );
+
+      document.querySelectorAll('.essay-reveal').forEach((el) => observer.observe(el));
+
+      const thread = document.getElementById('reading-thread');
+      window.addEventListener(
+        'scroll',
+        () => {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          thread.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+    });
+  </script>
+</body>
+</html>
