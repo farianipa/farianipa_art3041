@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Shared Block — 35mm Field Diary</title>
+  <title>The Shared Block — 35mm Subway Diary</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +14,13 @@
         extend: {
           colors: {
             darkroom: '#11100E',
-            darkroomSoft: '#171513',
+            darkroomSoft: '#181613',
             cream: '#EAE4DA',
             creamNote: '#9E978D',
             stoneMuted: '#7D766C',
             amberTimestamp: '#C86D51',
-            kodakAmber: '#C89B6E',
-            filmEdge: '#25221E'
+            kodakAmber: '#C8A97E',
+            filmEdge: '#272420'
           },
           fontFamily: {
             display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -35,6 +35,7 @@
     :root {
       --bg-darkroom: #11100E;
       --ink-cream: #EAE4DA;
+      --accent-amber: #C8A97E;
       --accent-terracotta: #C86D51;
     }
 
@@ -45,21 +46,23 @@
     html, body {
       background-color: var(--bg-darkroom);
       color: var(--ink-cream);
-      overflow-x: hidden;
       margin: 0;
       padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Organic 35mm Film Grain Overlay */
+    /* Animated 35mm Film Grain Overlay */
     .film-grain {
       position: fixed;
       inset: -50%;
       width: 200%;
       height: 200%;
       pointer-events: none;
-      z-index: 50;
-      opacity: 0.045;
+      z-index: 60;
+      opacity: 0.042;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
       animation: grainDance 0.4s steps(2) infinite;
     }
@@ -72,103 +75,266 @@
       100% { transform: translate(1.5%, 1%); }
     }
 
-    /* Soft Darkroom Edge Vignette */
+    /* Darkroom Edge Vignette */
     .darkroom-vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 45;
-      background: radial-gradient(circle at center, transparent 66%, rgba(10, 9, 8, 0.5) 100%);
+      z-index: 55;
+      background: radial-gradient(circle at center, transparent 68%, rgba(8, 7, 6, 0.28) 100%);
     }
 
-    /* Gentle Fade-and-Rise Scroll Choreography */
-    .essay-reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .essay-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Warm Halation & Inner Film Vignette on 35mm Frames */
-    .frame-halation {
-      box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.85), 0 0 32px rgba(200, 109, 81, 0.05);
-    }
-
-    .frame-inner-vignette::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      box-shadow: inset 0 0 36px rgba(10, 9, 8, 0.38);
-      z-index: 15;
-    }
-
-    /* Subtle Handheld Ken Burns Drift for Uploaded Still Photographs */
+    /* Subtle Ken Burns Drift for Uploaded Still Photographs */
     @keyframes kenBurnsDriftA {
       0%   { transform: scale(1.015) translate(0%, 0%); }
-      50%  { transform: scale(1.06) translate(-0.9%, -0.6%); }
+      50%  { transform: scale(1.06) translate(-0.8%, -0.5%); }
       100% { transform: scale(1.015) translate(0%, 0%); }
     }
 
     @keyframes kenBurnsDriftB {
-      0%   { transform: scale(1.02) translate(-0.6%, 0.4%); }
+      0%   { transform: scale(1.02) translate(-0.5%, 0.4%); }
       50%  { transform: scale(1.065) translate(0.7%, -0.5%); }
-      100% { transform: scale(1.02) translate(-0.6%, 0.4%); }
+      100% { transform: scale(1.02) translate(-0.5%, 0.4%); }
     }
 
     .ken-burns-a {
-      animation: kenBurnsDriftA 24s ease-in-out infinite;
+      animation: kenBurnsDriftA 22s ease-in-out infinite;
     }
 
     .ken-burns-b {
-      animation: kenBurnsDriftB 27s ease-in-out infinite;
+      animation: kenBurnsDriftB 25s ease-in-out infinite;
     }
 
-    /* 35mm Warm Emulsion Color Grade on Uploaded Media */
+    /* Warm 35mm Emulsion Grade */
     .emulsion-grade {
-      filter: contrast(1.03) saturate(1.05) sepia(0.05);
+      filter: contrast(1.04) saturate(1.06) sepia(0.05);
     }
 
-    /* Dropzone Drag-Over Highlight */
+    /* Authentic NYC MTA Brushed Silver Stainless-Steel Subway Door Texture */
+    .steel-door {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.16) 0px,
+          rgba(255, 255, 255, 0.16) 1px,
+          rgba(35, 42, 50, 0.08) 1px,
+          rgba(35, 42, 50, 0.08) 3px
+        ),
+        linear-gradient(108deg, rgba(255, 255, 255, 0.34) 0%, transparent 32%, rgba(255, 255, 255, 0.22) 68%, transparent 100%),
+        linear-gradient(180deg, #D5DBE0 0%, #B8BEC4 34%, #AEB5BC 68%, #9AA1A8 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -1px 0 rgba(20, 24, 30, 0.65),
+        inset 4px 0 12px rgba(24, 28, 34, 0.26),
+        inset -4px 0 12px rgba(24, 28, 34, 0.26);
+    }
+
+    /* Recessed Subway Door Window Glass — Crystal-Clear Transparent Cutout */
+    .door-window-glass {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.01) 42%, transparent 68%, rgba(255, 255, 255, 0.05) 100%);
+      box-shadow:
+        inset 0 1px 4px rgba(0, 0, 0, 0.35),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.35),
+        0 0 0 5px #141619,
+        0 0 0 6.5px rgba(90, 98, 108, 0.7);
+    }
+
+    /* Authentic NYC MTA Off-White / Warm Cream Fiberglass Interior Bulkhead Wall Panels */
+    .subway-bulkhead-left {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 68px,
+          rgba(40, 46, 56, 0.1) 68px,
+          rgba(255, 255, 255, 0.45) 70px
+        ),
+        linear-gradient(180deg, #F1F3F6 0%, #E6E3DC 24%, #DBD6CC 76%, #CCC6BA 100%);
+      box-shadow:
+        inset -14px 0 26px rgba(20, 26, 36, 0.28),
+        inset 1px 0 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .subway-bulkhead-right {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 68px,
+          rgba(40, 46, 56, 0.1) 68px,
+          rgba(255, 255, 255, 0.45) 70px
+        ),
+        linear-gradient(180deg, #F1F3F6 0%, #E6E3DC 24%, #DBD6CC 76%, #CCC6BA 100%);
+      box-shadow:
+        inset 14px 0 26px rgba(20, 26, 36, 0.28),
+        inset -1px 0 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* Classic MTA Ceiling Arch with Cool-White Fluorescent Light Wash */
+    .subway-ceiling-header {
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(244, 249, 255, 0.95) 0%, rgba(220, 217, 208, 0.96) 58%, #C7C3B8 100%);
+      border-bottom: 3px solid #6E757E;
+      box-shadow:
+        0 12px 28px rgba(10, 14, 20, 0.48),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Classic MTA Speckled Dark Charcoal-Blue / Grey Rubber Subway Floor */
+    .subway-floor {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(232, 239, 248, 0.28) 0%, rgba(36, 41, 49, 0.95) 74%),
+        radial-gradient(circle at 18% 42%, rgba(215, 224, 235, 0.26) 1px, transparent 1.6px),
+        radial-gradient(circle at 64% 68%, rgba(0, 82, 204, 0.34) 1px, transparent 1.6px),
+        radial-gradient(circle at 82% 35%, rgba(240, 244, 248, 0.22) 1px, transparent 1.5px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 22px),
+        #2A2E35;
+      background-size: 100% 100%, 22px 22px, 29px 29px, 19px 19px, 22px 22px, 100% 100%;
+      border-top: 2px solid #78808A;
+    }
+
+    /* Authentic NYC Subway Station White Ceramic Brick Tile Wall */
+    .nyc-station-tilework {
+      background-color: #D7D2C8;
+      background-image:
+        linear-gradient(90deg, rgba(35, 32, 28, 0.18) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(35, 32, 28, 0.2) 1px, transparent 1px),
+        radial-gradient(circle at 50% 42%, rgba(255, 250, 240, 0.22), rgba(18, 16, 14, 0.65) 85%);
+      background-size: 44px 22px, 44px 22px, 100% 100%;
+    }
+
+    /* Helvetica-first MTA Signage Font Stack */
+    .mta-helvetica {
+      font-family: "Helvetica Neue", Helvetica, Arial, "Inter", sans-serif;
+    }
+
+    /* Responsive MTA FIND Display & Station Name Truncation */
+    .find-display {
+      width: min(94vw, 560px);
+    }
+
+    .find-station-name {
+      font-size: clamp(9px, 1.35vw, 11px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    /* Platform Stage Bounded Strictly Within Open Doorway Aperture */
+    .doorway-aperture {
+      width: min(86vw, 820px);
+    }
+
+    @media (min-width: 640px) {
+      .doorway-aperture {
+        width: min(74vw, 820px);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .doorway-aperture {
+        width: min(64vw, 820px);
+      }
+    }
+
+    .platform-stage-bounded {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 68px 14px 36px;
+    }
+
+    @media (min-width: 640px) {
+      .platform-stage-bounded {
+        padding: 78px 20px 44px;
+      }
+    }
+
+    .platform-media-bounded {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .platform-caption-wrap {
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Door Safety Decals & Bulkhead Plaque Responsive Sizing */
+    .door-decal-title {
+      font-size: clamp(6.5px, 0.9vw, 8.5px);
+      line-height: 1.2;
+    }
+
+    .door-decal-sub {
+      font-size: clamp(5.5px, 0.75vw, 7px);
+      line-height: 1.2;
+    }
+
+    .bulkhead-plaque-title {
+      font-size: clamp(7.5px, 0.95vw, 9.5px);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .bulkhead-plaque-body {
+      font-size: clamp(6px, 0.78vw, 7.5px);
+      line-height: 1.3;
+      overflow-wrap: break-word;
+    }
+
+    /* Dropzone Active Highlight */
     .drop-active {
       border-color: #C86D51 !important;
-      background-color: rgba(200, 109, 81, 0.07) !important;
+      background-color: rgba(200, 109, 81, 0.1) !important;
     }
 
-    /* Editable Text Subtle Focus Treatment */
+    /* Inline Editable Subtle Focus */
     [contenteditable="true"] {
       outline: none;
       border-bottom: 1px dashed transparent;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     body:not(.preview-mode) [contenteditable="true"]:hover {
-      border-bottom-color: rgba(200, 109, 81, 0.4);
+      border-bottom-color: rgba(200, 169, 126, 0.45);
     }
 
     body:not(.preview-mode) [contenteditable="true"]:focus {
-      border-bottom-color: #C86D51;
-      background-color: rgba(234, 228, 218, 0.04);
+      border-bottom-color: #C8A97E;
+      background-color: rgba(234, 228, 218, 0.06);
       border-radius: 2px;
     }
 
-    /* Preview Mode: Hides Edit Controls, Placeholders Badges & Dashed Borders */
+    /* Preview Mode: Hide Editing Controls */
     body.preview-mode .edit-only {
       display: none !important;
     }
 
-    body.preview-mode .media-slot {
-      cursor: default;
+    body.preview-mode .platform-frame {
       border-style: solid;
-      border-color: rgba(37, 34, 30, 0.55);
+      border-color: rgba(39, 36, 32, 0.7);
     }
 
-    body.preview-mode .media-slot-empty-ui {
-      opacity: 0.22;
+    body.preview-mode .empty-slot-ui {
+      opacity: 0.25;
+    }
+
+    /* Tactile Hold Pill Pulse */
+    @keyframes holdRingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(252, 204, 10, 0.32), 0 6px 20px rgba(0, 0, 0, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(252, 204, 10, 0), 0 6px 20px rgba(0, 0, 0, 0.65); }
+    }
+
+    .hold-pill-idle {
+      animation: holdRingPulse 2.8s ease-in-out infinite;
     }
 
     /* Custom Scrollbar */
@@ -179,7 +345,7 @@
       background: #11100E;
     }
     ::-webkit-scrollbar-thumb {
-      background: #25221E;
+      background: #2B2723;
       border-radius: 2px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -189,148 +355,965 @@
 </head>
 <body class="bg-darkroom text-cream font-sans selection:bg-amberTimestamp/80 selection:text-cream">
 
-  <!-- Organic 35mm Grain & Lens Vignette -->
+  <!-- Organic 35mm Film Grain & Darkroom Vignette -->
   <div class="film-grain" aria-hidden="true"></div>
   <div class="darkroom-vignette" aria-hidden="true"></div>
 
-  <!-- Hairline Top Reading Progress Indicator -->
+  <!-- Top Hairline Journey Progress Thread -->
   <div class="fixed top-0 left-0 right-0 h-[1.5px] z-50 bg-filmEdge/50 pointer-events-none">
-    <div id="reading-thread" class="h-full bg-amberTimestamp/85 transition-all duration-150 ease-out" style="width: 0%;"></div>
+    <div id="journey-progress-bar" class="h-full bg-kodakAmber transition-all duration-100 ease-out" style="width: 0%;"></div>
   </div>
 
-  <!-- Minimal Floating Top-Right Bar: Preview Mode & Reset -->
-  <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 flex items-center gap-2">
-    <button id="clear-all-btn" type="button"
-      class="edit-only hidden px-3 py-1.5 rounded-full bg-darkroom/85 backdrop-blur-md border border-filmEdge hover:border-stoneMuted text-stoneMuted hover:text-cream font-mono text-[10px] tracking-[0.16em] uppercase transition-colors cursor-pointer">
+  <!-- Top-Right Floating Controls: Ambient Train Sound, Reset & Preview Mode -->
+  <div class="fixed top-2 right-2.5 sm:top-4 sm:right-5 z-50 flex items-center gap-1.5 sm:gap-2 max-w-[calc(100vw-20px)] flex-wrap justify-end">
+    <button id="sound-toggle" type="button" aria-pressed="false"
+      class="flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#141A24]/92 backdrop-blur-md border border-white/25 hover:border-[#FCCC0A]/80 text-cream hover:text-white font-mono text-[9px] sm:text-[10px] tracking-[0.14em] uppercase transition-all cursor-pointer shadow-lg shrink-0">
+      <span id="sound-dot" class="w-1.5 h-1.5 rounded-full bg-stoneMuted transition-colors shrink-0"></span>
+      <span id="sound-label">Sound: Off</span>
+    </button>
+
+    <button id="reset-all-btn" type="button"
+      class="edit-only hidden px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#141A24]/92 backdrop-blur-md border border-white/25 hover:border-white/50 text-creamNote hover:text-white font-mono text-[9px] sm:text-[10px] tracking-[0.14em] uppercase transition-colors cursor-pointer shadow-lg shrink-0">
       Reset
     </button>
 
     <button id="preview-toggle" type="button" aria-pressed="false"
-      class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-darkroom/85 backdrop-blur-md border border-filmEdge hover:border-stoneMuted text-creamNote hover:text-cream font-mono text-[10px] tracking-[0.16em] uppercase transition-all cursor-pointer shadow-lg">
-      <span id="preview-dot" class="w-1.5 h-1.5 rounded-full bg-amberTimestamp transition-colors"></span>
-      <span id="preview-label">Preview Mode</span>
+      class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#141A24]/92 backdrop-blur-md border border-white/25 hover:border-[#FCCC0A]/80 text-cream hover:text-white font-mono text-[9px] sm:text-[10px] tracking-[0.14em] uppercase transition-all cursor-pointer shadow-lg shrink-0">
+      <span id="preview-dot" class="w-1.5 h-1.5 rounded-full bg-[#FCCC0A] transition-colors shrink-0"></span>
+      <span id="preview-label">Preview Mode: Off</span>
     </button>
   </div>
 
-  <!-- CONTINUOUS SINGLE-PIECE MONOGRAPH ESSAY -->
-  <article class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 md:px-14">
+  <!-- =====================================================================
+       FIXED FIRST-PERSON SUBWAY CAR VIEWPORT STAGE (100vw x 100vh, No Scroll)
+       You are physically standing inside the carriage looking at the double doors.
+       ===================================================================== -->
+  <div id="subway-viewport" class="fixed inset-0 w-screen h-screen overflow-hidden select-none bg-[#0D0C0B]">
 
-    <!-- MINIMAL COMPACT OPENING HEADER -->
-    <header class="pt-20 sm:pt-28 pb-12 sm:pb-16">
-      <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-stoneMuted mb-3">
-        35MM FIELD DIARY · NYC
+      <!-- LAYER 1 (BACK): OUTSIDE THE TRAIN — FULL-BLEED TUNNEL / ELEVATED SKYLINE VISIBLE THROUGH DOOR WINDOWS -->
+      <div id="outside-world-layer" class="absolute inset-0 flex items-center justify-center bg-[#0B0A09]">
+        <!-- Live 60fps Underground Tunnel & Elevated Skyline Canvas (Strictly visible through door windows!) -->
+        <canvas id="transit-world-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+        <!-- Doorway-Scoped Station Platform Aperture (Only reveals when doors open at a stop!) -->
+        <div id="exterior-view" class="doorway-aperture relative h-[76vh] sm:h-[80vh] mt-8 overflow-hidden pointer-events-none">
+          <!-- Authentic NYC Subway Station Platform Wall (Strictly hidden when doors are closed) -->
+          <div id="platform-ambient-glow" style="opacity: 0; visibility: hidden;" class="nyc-station-tilework absolute inset-0 pointer-events-none">
+            <!-- Classic NYC Subway Colored Mosaic Trim Band -->
+            <div class="absolute top-[14%] left-0 right-0 h-5 sm:h-6 bg-[#1B365D] border-y-2 border-[#C8963E] shadow-md flex items-center justify-center">
+              <div class="w-full h-[2px] bg-[#EAE4DA]/35"></div>
+            </div>
+            <!-- Station Platform Steel I-Beam Support Columns -->
+            <div class="hidden sm:block absolute top-0 bottom-0 left-[8%] w-7 bg-gradient-to-r from-[#1A2634] via-[#2C3E50] to-[#121A24] border-x border-black/60 shadow-2xl"></div>
+            <div class="hidden sm:block absolute top-0 bottom-0 right-[8%] w-7 bg-gradient-to-r from-[#1A2634] via-[#2C3E50] to-[#121A24] border-x border-black/60 shadow-2xl"></div>
+            <!-- Warm Overhead Platform Fluorescent Wash + Vignette -->
+            <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 46%, rgba(20, 19, 17, 0.25) 0%, rgba(12, 11, 10, 0.84) 84%);"></div>
+          </div>
+
+          <!-- STATION PLATFORM CARD (#platform-station-card): Strictly hidden while doors are closed so door windows only show the outside world -->
+          <div id="platform-station-card"
+               style="opacity: 0; visibility: hidden; pointer-events: none;"
+               class="platform-stage-bounded z-20">
+
+          <!-- 35mm Media Frame Filling the Entire Doorway Aperture (Click to upload when empty, click to open Screening Lightbox when populated) -->
+          <div id="platform-frame"
+               role="button"
+               tabindex="0"
+               aria-label="Station 35mm media frame"
+               class="platform-frame platform-media-bounded group overflow-hidden border-x border-dashed border-filmEdge hover:border-kodakAmber/80 bg-darkroomSoft/95 transition-all duration-300 cursor-pointer">
+
+            <input id="slot-file-input" type="file"
+                   accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm"
+                   class="hidden" />
+
+            <!-- Subtle Top & Bottom Gradient Scrims so Overlaid Sign & Caption Always Stay Crisp -->
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/75 via-black/30 to-transparent z-20"></div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/45 to-transparent z-20"></div>
+
+            <!-- 35mm Corner Crop Marks -->
+            <span class="pointer-events-none absolute top-[66px] sm:top-[76px] left-3.5 z-30 w-2.5 h-2.5 border-t border-l border-cream/45"></span>
+            <span class="pointer-events-none absolute top-[66px] sm:top-[76px] right-3.5 z-30 w-2.5 h-2.5 border-t border-r border-cream/45"></span>
+            <span class="pointer-events-none absolute bottom-[34px] sm:bottom-[42px] left-3.5 z-30 w-2.5 h-2.5 border-b border-l border-cream/45"></span>
+            <span class="pointer-events-none absolute bottom-[34px] sm:bottom-[42px] right-3.5 z-30 w-2.5 h-2.5 border-b border-r border-cream/45"></span>
+
+            <!-- Discreet Top-Right Replace Pill (Visible only when populated & Preview Mode is Off) -->
+            <button id="platform-replace-btn" type="button"
+              class="edit-only hidden absolute top-[68px] sm:top-[78px] right-4 z-40 px-2.5 py-1 rounded bg-darkroom/85 hover:bg-amberTimestamp text-cream font-mono text-[9px] tracking-[0.16em] uppercase border border-filmEdge transition-colors cursor-pointer shadow-md">
+              Replace
+            </button>
+
+            <!-- Subtle Top-Left Screening Hint when populated -->
+            <div id="platform-screen-hint"
+                 class="hidden pointer-events-none absolute top-[68px] sm:top-[78px] left-4 z-30 px-2.5 py-1 rounded bg-darkroom/75 backdrop-blur-sm border border-cream/15 font-mono text-[9px] tracking-[0.18em] uppercase text-cream/85 opacity-0 group-hover:opacity-100 transition-opacity">
+              Click to screen 35mm
+            </div>
+
+            <!-- Empty Frame Placeholder UI -->
+            <div id="empty-slot-ui"
+                 class="empty-slot-ui absolute inset-0 z-20 flex flex-col items-center justify-center p-6 sm:p-10 text-center select-none transition-opacity">
+              <span id="empty-slot-badge" class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stoneMuted mb-1.5 max-w-full break-words">
+                STOP 01 · 5S VIDEO LOOP OR 35MM PHOTO
+              </span>
+              <span class="edit-only font-sans text-[11px] sm:text-[13px] text-creamNote group-hover:text-cream transition-colors max-w-[85%] leading-snug">
+                + Drop or click to add 5-second video or candid photo
+              </span>
+            </div>
+
+            <!-- Mounted Photo or Silent Loop Video Stage -->
+            <div id="platform-media-stage" class="hidden absolute inset-0 z-10 overflow-hidden bg-darkroom"></div>
+          </div>
+
+          <!-- Authentic Black & White NYC Subway Station Platform Sign Plate Overlaid at Top of Doorway -->
+          <div id="platform-sign"
+               class="mta-helvetica relative z-30 self-center px-3.5 py-1.5 rounded-[2px] bg-[#0E0E0E]/92 backdrop-blur-sm border border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.85)] flex flex-col items-center max-w-[85%] shrink-0">
+            <div class="w-full h-[2px] bg-white/90 mb-1"></div>
+            <div class="flex items-center gap-2 max-w-full min-w-0">
+              <span class="w-4 h-4 rounded-full bg-[#FCCC0A] text-[#111111] font-bold text-[10px] flex items-center justify-center leading-none shrink-0">Q</span>
+              <span id="platform-station-code" contenteditable="true"
+                    class="font-bold text-[10px] sm:text-[12px] tracking-[0.12em] uppercase text-white truncate min-w-0">
+                ROOSEVELT AVE · 06:18
+              </span>
+            </div>
+          </div>
+
+          <!-- Quiet, Understated Editorial Caption Overlaid Cleanly at Bottom of Doorway -->
+          <div class="platform-caption-wrap relative z-30 w-full px-3 py-2 rounded bg-darkroom/80 backdrop-blur-md border border-white/15 space-y-0.5 shrink-0 shadow-lg">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 min-w-0">
+              <h2 id="platform-title" contenteditable="true"
+                  class="font-display italic text-[17px] sm:text-[21px] font-normal text-cream leading-tight min-w-0">
+                First Express
+              </h2>
+              <span id="platform-meta" contenteditable="true"
+                    class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-kodakAmber/95 shrink-0">
+                QUEENS · 06:18 AM
+              </span>
+            </div>
+            <p id="platform-caption" contenteditable="true"
+               class="font-sans text-[11.5px] sm:text-[12.5px] font-normal leading-[1.4] text-cream/90 line-clamp-2">
+              Coffee steam and overlapping morning greetings before the platform doors slide shut.
+            </p>
+          </div>
+          </div>
+        </div>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-cream mb-2.5">
-        The Shared Block
-      </h1>
+      <!-- LAYER 2 (MIDDLE): SLIDING STAINLESS-STEEL SUBWAY CENTER DOUBLE DOORS -->
+      <div id="double-doors-layer" class="absolute inset-0 z-30 pointer-events-none flex items-center justify-center">
+        <!-- Doorway Opening Aperture (matches center carriage doorway) -->
+        <div class="doorway-aperture relative h-[76vh] sm:h-[80vh] mt-8 overflow-hidden flex">
 
-      <p class="font-sans text-sm sm:text-[15px] font-light text-creamNote tracking-wide max-w-xl">
-        Nine everyday moments of connection across the five boroughs.
-      </p>
-    </header>
+          <!-- LEFT SLIDING DOOR LEAF (MTA R160 Brushed Silver Stainless Steel) -->
+          <div id="door-left"
+               class="steel-door relative w-1/2 h-full border-r border-[#141619] flex flex-col items-center justify-start pt-[7%] px-2 will-change-transform">
+            <!-- Recessed Rounded-Corner Door Window (Clear Transparent Glass) -->
+            <div class="door-window-glass w-[66%] h-[46%] rounded-[14px] relative overflow-hidden shrink-0">
+              <!-- Crisp Diagonal Glass Reflection Glint -->
+              <div class="absolute -top-6 -left-6 w-16 h-[150%] rotate-[24deg] bg-white/[0.12] pointer-events-none"></div>
+            </div>
 
-    <!-- CONTINUOUS STREAM OF 9 INTERACTIVE 35MM FRAMES -->
-    <main id="essay-stream" class="pb-24 sm:pb-36 space-y-24 sm:space-y-36">
-      <!-- Populated dynamically with the 9-slot monograph layout -->
-    </main>
+            <!-- Authentic MTA Silkscreened Door Safety Decal -->
+            <div class="mta-helvetica mt-3 sm:mt-4 px-2 py-1 rounded-[2px] bg-[#141619] border border-[#FCCC0A]/80 text-center shadow-md max-w-[82%]">
+              <div class="door-decal-title font-bold tracking-[0.1em] text-[#FCCC0A] uppercase">
+                DO NOT LEAN ON DOORS
+              </div>
+              <div class="door-decal-sub tracking-[0.08em] text-white uppercase mt-0.5">
+                STAND CLEAR OF CLOSING DOORS
+              </div>
+            </div>
 
-    <!-- WHISPER-QUIET COLOPHON FOOTER -->
-    <footer class="pt-12 pb-20 border-t border-filmEdge/60 essay-reveal">
-      <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] uppercase text-stoneMuted">
-        <span>THE SHARED BLOCK · 35MM</span>
-        <span>FIVE BOROUGHS · 07:12 AM — 10:45 PM</span>
+            <!-- Brushed Steel Lower Kickplate Seam & Diagonal Hazard Caution Stripe -->
+            <div class="w-[78%] h-[1px] bg-[#5E656E]/70 mt-3 sm:mt-4 shrink-0"></div>
+            <div class="mt-auto mb-4 w-[76%] h-2.5 rounded-[1px] border border-black/40 shadow-sm shrink-0"
+                 style="background: repeating-linear-gradient(-45deg, #FCCC0A 0px, #FCCC0A 6px, #141619 6px, #141619 12px);"></div>
+
+            <!-- Thick Black Rubber Center Safety Weatherstripping Gasket -->
+            <div class="absolute top-0 right-0 bottom-0 w-3 sm:w-4 bg-gradient-to-r from-[#23272D] via-[#141619] to-[#0B0C0E] border-l border-white/25 shadow-inner"></div>
+          </div>
+
+          <!-- RIGHT SLIDING DOOR LEAF (MTA R160 Brushed Silver Stainless Steel) -->
+          <div id="door-right"
+               class="steel-door relative w-1/2 h-full border-l border-[#141619] flex flex-col items-center justify-start pt-[7%] px-2 will-change-transform">
+            <!-- Recessed Rounded-Corner Door Window (Clear Transparent Glass) -->
+            <div class="door-window-glass w-[66%] h-[46%] rounded-[14px] relative overflow-hidden shrink-0">
+              <!-- Crisp Diagonal Glass Reflection Glint -->
+              <div class="absolute -top-6 -right-6 w-16 h-[150%] -rotate-[24deg] bg-white/[0.10] pointer-events-none"></div>
+            </div>
+
+            <!-- Authentic MTA Silkscreened Door Safety Decal -->
+            <div class="mta-helvetica mt-3 sm:mt-4 px-2 py-1 rounded-[2px] bg-[#141619] border border-[#FCCC0A]/80 text-center shadow-md max-w-[82%]">
+              <div class="door-decal-title font-bold tracking-[0.1em] text-[#FCCC0A] uppercase">
+                DO NOT LEAN ON DOORS
+              </div>
+              <div class="door-decal-sub tracking-[0.08em] text-white uppercase mt-0.5">
+                WATCH YOUR STEP
+              </div>
+            </div>
+
+            <!-- Brushed Steel Lower Kickplate Seam & Diagonal Hazard Caution Stripe -->
+            <div class="w-[78%] h-[1px] bg-[#5E656E]/70 mt-3 sm:mt-4 shrink-0"></div>
+            <div class="mt-auto mb-4 w-[76%] h-2.5 rounded-[1px] border border-black/40 shadow-sm shrink-0"
+                 style="background: repeating-linear-gradient(-45deg, #FCCC0A 0px, #FCCC0A 6px, #141619 6px, #141619 12px);"></div>
+
+            <!-- Thick Black Rubber Center Safety Weatherstripping Gasket -->
+            <div class="absolute top-0 left-0 bottom-0 w-3 sm:w-4 bg-gradient-to-l from-[#23272D] via-[#141619] to-[#0B0C0E] border-r border-white/25 shadow-inner"></div>
+          </div>
+
+        </div>
       </div>
-    </footer>
-  </article>
 
-  <!-- Subtle Toast Notification -->
+      <!-- LAYER 3 (FOREGROUND): PHYSICAL MTA R160/R211 SUBWAY CAR INTERIOR FRAME -->
+      <div id="subway-interior-frame" class="absolute inset-0 z-40 pointer-events-none flex flex-col justify-between">
+
+        <!-- TOP CEILING HEADER, DUAL COOL-WHITE FLUORESCENT DIFFUSERS & MTA FIND LED ROUTE MAP -->
+        <div class="subway-ceiling-header relative w-full pt-10 sm:pt-11 md:pt-8 pb-2 px-3 sm:px-4 pointer-events-auto">
+          <!-- Dual Recessed Cool-White MTA Fluorescent Light Diffusers -->
+          <div class="mx-auto max-w-3xl hidden sm:flex items-center justify-between gap-8 mb-2 px-4">
+            <div class="flex-1 h-1.5 rounded-full bg-[#F4F7FA] border border-[#B8C0CA] shadow-[0_0_16px_rgba(244,247,250,0.95)]"></div>
+            <div class="flex-1 h-1.5 rounded-full bg-[#F4F7FA] border border-[#B8C0CA] shadow-[0_0_16px_rgba(244,247,250,0.95)]"></div>
+          </div>
+
+          <!-- Centered Header Row: Left MTA Car-Card Ad + Center FIND Route Panel + Right MTA Car-Card Ad -->
+          <div class="mx-auto max-w-[1160px] w-full flex items-center justify-center gap-3 lg:gap-5">
+            <!-- Left MTA Car-Card Ad (Centered vertically beside FIND panel) -->
+            <div aria-label="MTA Overhead Car Card"
+                 class="mta-helvetica hidden md:flex flex-col justify-between flex-1 max-w-[235px] h-[66px] lg:h-[70px] rounded-[2px] bg-[#FAF6EE] border-2 border-[#6C747E] px-2.5 py-1.5 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.12),0_3px_8px_rgba(0,0,0,0.32)] -rotate-[0.35deg] overflow-hidden select-none">
+              <div class="flex items-center justify-between gap-1 border-b border-[#0039A6]/20 pb-0.5">
+                <span class="px-1 py-[1px] bg-[#0039A6] text-white font-bold text-[6px] lg:text-[6.5px] tracking-[0.12em] uppercase">
+                  POETRY IN MOTION
+                </span>
+                <span class="font-mono text-[6px] lg:text-[6.5px] tracking-[0.1em] text-[#5A6270] uppercase">
+                  MTA ARTS
+                </span>
+              </div>
+              <p class="font-display italic text-[10.5px] lg:text-[11.5px] leading-[1.15] text-[#16191F] truncate text-center">
+                “Between two stops, a whole city rides.”
+              </p>
+              <div class="flex items-center justify-between text-[6px] lg:text-[6.5px] font-bold tracking-[0.08em] text-[#0039A6] uppercase">
+                <span>NEW YORK TRANSIT</span>
+                <span class="text-[#5A6270]">CAR 8412</span>
+              </div>
+            </div>
+
+            <!-- Authentic MTA R160 FIND (Flexible Information and Notice Display) Dark Charcoal-Blue Bezel Housing -->
+            <div class="find-display mta-helvetica shrink-0 rounded-[4px] bg-[#1A2230] border-2 border-[#5C6470] px-2.5 sm:px-3.5 py-1.5 sm:py-2 shadow-[inset_0_2px_10px_rgba(0,0,0,0.9),0_4px_14px_rgba(15,20,28,0.45)] flex flex-col items-center">
+              <!-- Top Row: Iconic Yellow (Q) Express Bullet + LED Amber/Red Matrix Status Line -->
+              <div class="w-full flex items-center justify-between gap-2 mb-1.5 min-w-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#FCCC0A] text-[#111111] font-bold text-[10px] sm:text-xs flex items-center justify-center shadow-sm shrink-0">
+                    Q
+                  </span>
+                  <span class="hidden md:inline text-[9px] font-bold tracking-[0.12em] uppercase text-white/85 whitespace-nowrap">
+                    EXPRESS
+                  </span>
+                </div>
+
+                <!-- Illuminated Amber/Red LED Dot-Matrix Banner -->
+                <div class="flex-1 min-w-0 flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-0.5 rounded-[2px] bg-[#0F131A] border border-white/15 overflow-hidden">
+                  <span id="transit-status-badge" class="font-mono text-[8.5px] sm:text-[10px] font-medium tracking-[0.14em] uppercase text-[#FFAE34] shrink-0 whitespace-nowrap">
+                    THIS IS
+                  </span>
+                  <span id="route-status-text" class="find-station-name font-mono font-medium tracking-[0.1em] uppercase text-[#FFCF70]">
+                    ROOSEVELT AVE — 06:18
+                  </span>
+                </div>
+
+                <span class="font-mono text-[8.5px] sm:text-[9px] tracking-[0.12em] text-white/65 uppercase shrink-0">
+                  R160
+                </span>
+              </div>
+
+              <!-- 9 Clickable LED Station Indicator Dots along Horizontal FIND Route Strip -->
+              <div class="find-leds relative w-full max-w-md flex items-center justify-between px-1.5 sm:px-2 py-1 shrink-0">
+                <div class="absolute left-2.5 right-2.5 top-1/2 -translate-y-1/2 h-[2px] bg-[#364152]"></div>
+                <div id="overhead-route-fill"
+                     class="absolute left-2.5 top-1/2 -translate-y-1/2 h-[2px] bg-[#FCCC0A] transition-all duration-200"
+                     style="width: 0%;"></div>
+                <div id="overhead-station-dots" class="relative z-10 w-full flex items-center justify-between gap-1">
+                  <!-- Populated dynamically with 9 station buttons -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right MTA Car-Card Ad (Centered vertically beside FIND panel) -->
+            <div aria-label="MTA Overhead Car Card"
+                 class="mta-helvetica hidden md:flex flex-col justify-between flex-1 max-w-[235px] h-[66px] lg:h-[70px] rounded-[2px] bg-[#0039A6] border-2 border-[#6C747E] px-2.5 py-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18),0_3px_8px_rgba(0,0,0,0.32)] rotate-[0.35deg] overflow-hidden select-none">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-1 py-[1px] bg-[#FCCC0A] text-[#111111] font-bold text-[6px] lg:text-[6.5px] tracking-[0.12em] uppercase">
+                  NYC · 5 BOROUGHS
+                </span>
+                <span class="font-mono text-[6px] lg:text-[6.5px] tracking-[0.08em] text-white/75 uppercase">
+                  LOCAL GUIDE
+                </span>
+              </div>
+              <p class="font-bold text-[9.5px] lg:text-[10.5px] leading-[1.15] tracking-tight text-white truncate text-center">
+                24/7 BODEGA COFFEE &amp; CORNER STORIES
+              </p>
+              <div class="flex items-center justify-between text-[6px] lg:text-[6.5px] font-bold tracking-[0.08em] text-[#FCCC0A] uppercase">
+                <span>RIDE THE Q · EXPRESS</span>
+                <span class="text-white/80">MTA.INFO</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authentic NYC MTA Overhead Brushed Stainless-Steel Horizontal Grab Bar (No Hanging Straps) -->
+          <div class="hidden sm:block absolute left-0 right-0 -bottom-5 pointer-events-none">
+            <div class="mx-auto max-w-4xl px-8 relative">
+              <!-- Mounting Brackets -->
+              <div class="flex justify-between px-6">
+                <div class="w-2.5 h-3.5 bg-gradient-to-b from-[#7E8690] to-[#B8C0C8] border-x border-black/30"></div>
+                <div class="w-2.5 h-3.5 bg-gradient-to-b from-[#7E8690] to-[#B8C0C8] border-x border-black/30"></div>
+                <div class="w-2.5 h-3.5 bg-gradient-to-b from-[#7E8690] to-[#B8C0C8] border-x border-black/30"></div>
+              </div>
+              <!-- Continuous Brushed Stainless-Steel Overhead Handrail -->
+              <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-[#F4F7FA] via-[#AEB6BF] to-[#5E656E] border border-black/30 shadow-[0_4px_10px_rgba(0,0,0,0.45)]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDDLE LEFT & RIGHT OFF-WHITE FIBERGLASS BULKHEAD WALLS, MTA ROYAL BLUE TRIM, BENCH GLIMPSES & STANCHION POLES -->
+        <div class="relative flex-1 w-full flex justify-between items-stretch min-h-0">
+          <!-- Left Bulkhead Wall -->
+          <div class="subway-bulkhead-left w-[7vw] sm:w-[13vw] md:w-[18vw] h-full relative border-r-2 border-[#68707A] flex flex-col items-center justify-center px-2 overflow-hidden">
+            <!-- Iconic MTA Royal Blue Horizontal Accent Trim Band -->
+            <div class="absolute top-[11%] left-0 right-0 h-2.5 sm:h-3 bg-[#0039A6] border-y border-[#00246B] shadow-sm"></div>
+
+            <!-- Authentic MTA Service Notice / Subway Map Frame Plaque -->
+            <div class="mta-helvetica relative z-10 hidden md:flex flex-col w-[78%] max-w-[144px] p-2.5 rounded-[2px] bg-white text-[#141619] border-2 border-[#0039A6] shadow-md -rotate-[0.3deg] overflow-hidden">
+              <div class="flex items-center justify-between gap-1 border-b border-black/15 pb-1 mb-1.5">
+                <span class="px-1 py-0.5 bg-[#0039A6] text-white font-bold text-[7px] tracking-wider shrink-0">MTA</span>
+                <span class="font-bold text-[7px] tracking-tight uppercase text-[#0039A6] truncate">NYC Transit</span>
+              </div>
+              <p class="bulkhead-plaque-title font-bold tracking-tight mb-1 text-[#141619]">
+                If You See Something, Say Something.
+              </p>
+              <p class="bulkhead-plaque-body text-[#2C313A]">
+                Alert an MTA employee or police officer immediately.
+              </p>
+              <div class="mt-2 pt-1 border-t border-black/15 flex items-center gap-1 flex-wrap">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FCCC0A] text-[#111] text-[6px] font-bold flex items-center justify-center shrink-0">Q</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF6319] text-white text-[6px] font-bold flex items-center justify-center shrink-0">F</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0039A6] text-white text-[6px] font-bold flex items-center justify-center shrink-0">A</span>
+                <span class="text-[6px] font-bold uppercase text-black/60 ml-auto">35MM</span>
+              </div>
+            </div>
+
+            <!-- Partial Iconic MTA Royal Blue Molded Fiberglass Bench Seat Glimpse on Left Edge -->
+            <div class="hidden sm:block absolute bottom-3 left-0 w-[68%] h-[19%] rounded-tr-[14px] bg-gradient-to-b from-[#1155CC] via-[#0039A6] to-[#002366] border-t-2 border-r-2 border-[#7FA8F5]/60 shadow-[4px_6px_14px_rgba(0,0,0,0.35)]">
+              <div class="w-full h-1.5 bg-white/20 rounded-tr-[12px]"></div>
+            </div>
+
+            <!-- Vertical Brushed Stainless Steel Stanchion Pole & Door-Pocket Trim Strip -->
+            <div class="hidden sm:block absolute top-0 bottom-0 right-2.5 md:right-4 w-2.5 rounded-full bg-gradient-to-r from-[#6D747D] via-[#F2F5F8] to-[#5C636C] border-x border-black/25 shadow-[2px_0_8px_rgba(0,0,0,0.35)]"></div>
+          </div>
+
+          <!-- Center Doorway Clear Opening (Interactive clicks pass straight through to platform media when stopped) -->
+          <div class="flex-1 h-full relative flex flex-col items-center justify-end pb-3 px-2 min-w-0">
+            <!-- Initial Boarding Title Overlay (Fades out smoothly once the train departs) -->
+            <div id="boarding-intro-overlay"
+                 class="pointer-events-none mb-4 sm:mb-8 px-4 py-3 rounded bg-[#141A24]/92 backdrop-blur-md border border-white/20 text-center w-full max-w-[92%] sm:max-w-md transition-opacity duration-300 shadow-2xl">
+              <p class="mta-helvetica font-bold text-[8.5px] sm:text-[9px] tracking-[0.2em] uppercase text-[#FCCC0A] mb-1">
+                NYC TRANSIT · NINE NEIGHBORHOODS
+              </p>
+              <h1 class="font-display italic text-2xl sm:text-4xl text-cream font-normal mb-1 leading-tight">
+                The Shared Block
+              </h1>
+              <p class="font-sans text-[11px] sm:text-xs text-creamNote leading-snug">
+                Hold anywhere or press Space to depart — the train automatically stops at each station.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Bulkhead Wall -->
+          <div class="subway-bulkhead-right w-[7vw] sm:w-[13vw] md:w-[18vw] h-full relative border-l-2 border-[#68707A] flex flex-col items-center justify-center px-2 overflow-hidden">
+            <!-- Iconic MTA Royal Blue Horizontal Accent Trim Band -->
+            <div class="absolute top-[11%] left-0 right-0 h-2.5 sm:h-3 bg-[#0039A6] border-y border-[#00246B] shadow-sm"></div>
+
+            <!-- Recessed Red Emergency Door Release Handle Box -->
+            <div class="mta-helvetica relative z-10 hidden md:flex flex-col items-center w-[72%] max-w-[116px] p-2 rounded-[2px] bg-[#1C2129] border-2 border-[#7E8691] shadow-md overflow-hidden">
+              <span class="door-decal-sub font-bold tracking-[0.08em] text-white uppercase text-center mb-1.5 break-words">
+                EMERGENCY DOOR RELEASE
+              </span>
+              <div class="w-full h-11 rounded-[2px] bg-[#9E1F19] border border-[#E0433B] shadow-inner flex items-center justify-center relative">
+                <div class="w-3 h-7 rounded-[1px] bg-gradient-to-r from-[#C62B24] via-[#F2554E] to-[#871712] border border-black/40 shadow"></div>
+              </div>
+              <span class="text-[5.5px] tracking-[0.06em] text-[#FCCC0A] uppercase text-center leading-tight mt-1.5">
+                PULL IN EMERGENCY ONLY
+              </span>
+            </div>
+
+            <!-- Partial Iconic MTA Royal Blue Molded Fiberglass Bench Seat Glimpse on Right Edge -->
+            <div class="hidden sm:block absolute bottom-3 right-0 w-[68%] h-[19%] rounded-tl-[14px] bg-gradient-to-b from-[#1155CC] via-[#0039A6] to-[#002366] border-t-2 border-l-2 border-[#7FA8F5]/60 shadow-[-4px_6px_14px_rgba(0,0,0,0.35)]">
+              <div class="w-full h-1.5 bg-white/20 rounded-tl-[12px]"></div>
+            </div>
+
+            <!-- Vertical Brushed Stainless Steel Stanchion Pole & Door-Pocket Trim Strip -->
+            <div class="hidden sm:block absolute top-0 bottom-0 left-2.5 md:left-4 w-2.5 rounded-full bg-gradient-to-r from-[#5C636C] via-[#F2F5F8] to-[#6D747D] border-x border-black/25 shadow-[-2px_0_8px_rgba(0,0,0,0.35)]"></div>
+          </div>
+        </div>
+
+        <!-- BOTTOM SPECKLED MTA FLOOR, BRIGHT SAFETY YELLOW TACTILE WARNING STRIP & TACTILE HOLD-TO-RIDE CONTROL -->
+        <div class="subway-floor relative w-full h-14 sm:h-16 flex flex-col items-center justify-start shrink-0 pointer-events-auto z-20">
+          <!-- Bright MTA Safety Yellow Tactile Warning Strip + Brushed Aluminum Door Threshold Plate -->
+          <div class="doorway-aperture flex flex-col items-center pointer-events-none">
+            <div class="w-full h-1.5 bg-gradient-to-r from-[#78808A] via-[#D6DCE2] to-[#78808A] border-t border-white/60"></div>
+            <div class="w-full h-2.5 bg-[#FCCC0A] shadow-[0_0_12px_rgba(252,204,10,0.45)]"
+                 style="background-image: radial-gradient(rgba(15,18,22,0.42) 1.2px, transparent 1.2px); background-size: 6px 4px;"></div>
+          </div>
+
+          <!-- Tactile Press-and-Hold Transit Pill Button -->
+          <div class="mta-helvetica mt-1 px-2 max-w-full flex items-center justify-center gap-2 sm:gap-3">
+            <button id="hold-ride-btn" type="button"
+              class="hold-pill-idle flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#141A24]/95 hover:bg-[#1E2634] active:scale-[0.98] border border-[#FCCC0A]/80 text-white font-bold text-[9px] sm:text-[10px] tracking-[0.16em] uppercase transition-all cursor-pointer select-none">
+              <span id="hold-ride-dot" class="w-2 h-2 rounded-full bg-[#FCCC0A] shrink-0 transition-transform"></span>
+              <span id="hold-ride-label" class="truncate">HOLD TO DEPART · STOP 01 OF 09</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+  </div>
+
+  <!-- =====================================================================
+       CINEMA-GRADE 35MM FULLSCREEN SCREENING LIGHTBOX
+       Opens when clicking a populated 5-second video or photograph on the platform
+       ===================================================================== -->
+  <div id="screening-lightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="lightbox-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-[#090807]/95 backdrop-blur-xl p-4 sm:p-8 overflow-y-auto opacity-0 transition-opacity duration-300">
+
+    <!-- Subtle Lightbox Film Grain -->
+    <div class="film-grain opacity-40" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full max-w-4xl my-auto flex flex-col">
+      <!-- Top Metadata & Close Bar -->
+      <div class="flex items-center justify-between gap-3 mb-2.5 min-w-0">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span id="lightbox-station" class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-kodakAmber truncate min-w-0">
+            ROOSEVELT AVE · 06:18
+          </span>
+          <span class="text-stoneMuted shrink-0">·</span>
+          <span id="lightbox-type-tag" class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-stoneMuted shrink-0 whitespace-nowrap">
+            35MM REEL
+          </span>
+        </div>
+
+        <button id="lightbox-close-btn" type="button"
+          class="px-3 py-1.5 rounded-full bg-darkroomSoft hover:bg-filmEdge border border-filmEdge text-creamNote hover:text-cream font-mono text-[10px] tracking-[0.16em] uppercase transition-colors cursor-pointer shrink-0 whitespace-nowrap">
+          Close [Esc]
+        </button>
+      </div>
+
+      <!-- Cinema Frame Stage -->
+      <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[60vh] rounded-[3px] overflow-hidden bg-black border border-filmEdge shadow-[0_32px_90px_rgba(0,0,0,0.95)]">
+        <div id="lightbox-media-container" class="w-full h-full flex items-center justify-center"></div>
+      </div>
+
+      <!-- Full 5-Second Video Transport Controls Bar (Shown for Videos) -->
+      <div id="lightbox-video-controls"
+           class="hidden mt-3 px-3 sm:px-4 py-2.5 rounded-[3px] bg-darkroomSoft/95 border border-filmEdge flex flex-wrap items-center gap-2.5 sm:gap-4">
+        <button id="lb-play-btn" type="button"
+          class="px-2.5 py-1 rounded bg-darkroom hover:bg-filmEdge border border-filmEdge text-cream font-mono text-[10px] tracking-[0.15em] uppercase transition-colors cursor-pointer shrink-0">
+          Pause
+        </button>
+
+        <button id="lb-restart-btn" type="button"
+          class="px-2.5 py-1 rounded bg-darkroom hover:bg-filmEdge border border-filmEdge text-creamNote hover:text-cream font-mono text-[10px] tracking-[0.15em] uppercase transition-colors cursor-pointer shrink-0">
+          Restart
+        </button>
+
+        <!-- Interactive Timeline Scrubber -->
+        <div id="lb-scrubber-track"
+             role="slider"
+             aria-label="Video timeline"
+             tabindex="0"
+             class="relative flex-1 min-w-[100px] h-2 rounded-full bg-darkroom border border-filmEdge cursor-pointer overflow-hidden">
+          <div id="lb-scrubber-fill" class="h-full bg-kodakAmber pointer-events-none" style="width: 0%;"></div>
+        </div>
+
+        <!-- Elapsed / Duration Timecode -->
+        <span id="lb-timecode" class="font-mono text-[10px] tracking-[0.14em] text-creamNote tabular-nums shrink-0">
+          00:00 / 00:05
+        </span>
+
+        <button id="lb-mute-btn" type="button"
+          class="px-2.5 py-1 rounded bg-darkroom hover:bg-filmEdge border border-filmEdge text-kodakAmber font-mono text-[10px] tracking-[0.15em] uppercase transition-colors cursor-pointer shrink-0">
+          Sound: On
+        </button>
+      </div>
+
+      <!-- Editorial Caption Under Screening Frame -->
+      <div class="mt-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4 break-words">
+        <h3 id="lightbox-title" class="font-display italic text-xl sm:text-2xl text-cream font-normal shrink-0">
+          First Express
+        </h3>
+        <p id="lightbox-caption" class="font-sans text-xs sm:text-[13px] text-creamNote max-w-xl leading-relaxed">
+          Coffee steam and overlapping morning greetings before the platform doors slide shut.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Toast Notification -->
   <div id="toast" role="status" aria-live="polite"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-darkroomSoft/95 border border-filmEdge text-creamNote font-mono text-[11px] tracking-wide shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-darkroomSoft/95 border border-filmEdge text-creamNote font-mono text-[11px] tracking-wide shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
   </div>
 
   <script>
     /**
-     * THE SHARED BLOCK — 9-Slot 35mm Monograph Foundation
-     * Understated metadata, delicate titles, and crisp 1-line captions so photography leads.
+     * 9 AUTHENTIC NYC SUBWAY STOPS & CANDID MOMENTS
+     * Every stop can be customized inline or populated with a 5s video loop / candid photo.
      */
-    const SLOTS = [
+    const STOPS = [
       {
-        id: 'slot-01',
+        id: 'stop-01',
         num: '01',
-        meta: '07:12 AM · ROOSEVELT AVE, QUEENS',
-        title: 'First Train',
-        ratioTag: '16:9 WIDE · PHOTO OR LOOP',
-        note: 'Coffee steam and overlapping morning greetings before the stairs.'
+        station: 'ROOSEVELT AVE',
+        time: '06:18',
+        borough: 'QUEENS · 06:18 AM',
+        title: 'First Express',
+        caption: 'Coffee steam and overlapping morning greetings before the platform doors slide shut.',
+        env: 'elevated-dawn',
+        drift: 'ken-burns-a'
       },
       {
-        id: 'slot-02',
+        id: 'stop-02',
         num: '02',
-        meta: '09:40 AM · CANAL ST, MANHATTAN',
-        title: 'Market Hands',
-        ratioTag: '4:5 PORTRAIT · PHOTO',
-        note: 'Choosing greens together at the sidewalk stand.'
+        station: 'CANAL ST',
+        time: '07:45',
+        borough: 'CHINATOWN · 07:45 AM',
+        title: 'Sidewalk Greens',
+        caption: 'Hands sorting bok choy and oranges together outside the corner market.',
+        env: 'tunnel-local',
+        drift: 'ken-burns-b'
       },
       {
-        id: 'slot-03',
+        id: 'stop-03',
         num: '03',
-        meta: '11:15 AM · NOSTRAND AVE, BROOKLYN',
-        title: 'Corner Laugh',
-        ratioTag: '4:5 PORTRAIT · PHOTO',
-        note: 'Two neighbors catching up outside the bodega.'
+        station: 'NOSTRAND AVE',
+        time: '09:30',
+        borough: 'CROWN HEIGHTS · 09:30 AM',
+        title: 'Avenue Rhythm',
+        caption: 'Music drifting from a storefront speaker while neighbors trade stories at the crosswalk.',
+        env: 'tunnel-express',
+        drift: 'ken-burns-a'
       },
       {
-        id: 'slot-04',
+        id: 'stop-04',
         num: '04',
-        meta: '01:30 PM · WASHINGTON SQ PARK',
-        title: 'Midday Circle',
-        ratioTag: '16:9 WIDE · PHOTO OR LOOP',
-        note: 'Strangers gathered around a bench game in the afternoon sun.'
+        station: 'WASHINGTON SQ',
+        time: '12:15',
+        borough: 'GREENWICH VILLAGE · 12:15 PM',
+        title: 'Bench Circle',
+        caption: 'Strangers leaning over a midday chess board, laughing at a sudden move.',
+        env: 'tunnel-local',
+        drift: 'ken-burns-b'
       },
       {
-        id: 'slot-05',
+        id: 'stop-05',
         num: '05',
-        meta: '03:05 PM · SUNSET PARK, BROOKLYN',
-        title: 'Stoop Afternoon',
-        ratioTag: '4:5 PORTRAIT · PHOTO',
-        note: 'Braiding hair on the front steps while kids bike past.'
+        station: 'SUNSET PARK',
+        time: '15:40',
+        borough: 'BROOKLYN · 03:40 PM',
+        title: 'Front Stoop',
+        caption: 'Braiding hair on the warm brownstone steps while kids race bikes down the block.',
+        env: 'tunnel-express',
+        drift: 'ken-burns-a'
       },
       {
-        id: 'slot-06',
+        id: 'stop-06',
         num: '06',
-        meta: '05:20 PM · ARTHUR AVE, THE BRONX',
-        title: 'After School',
-        ratioTag: '3:2 LANDSCAPE · PHOTO',
-        note: 'Shared ices and loud stories along the curb.'
+        station: 'QUEENSBORO PLAZA',
+        time: '17:55',
+        borough: 'LONG ISLAND CITY · 05:55 PM',
+        title: 'Golden Viaduct',
+        caption: 'Commuters leaning against the elevated railing as late afternoon sun turns the skyline gold.',
+        env: 'elevated-golden',
+        drift: 'ken-burns-b'
       },
       {
-        id: 'slot-07',
+        id: 'stop-07',
         num: '07',
-        meta: '06:10 PM · Q TRAIN OVER MANHATTAN BRIDGE',
-        title: 'Golden Crossing',
-        ratioTag: '4:5 PORTRAIT · PHOTO',
-        note: 'Late sun cutting across tired, smiling commuters.'
+        station: 'ARTHUR AVE',
+        time: '19:20',
+        borough: 'THE BRONX · 07:20 PM',
+        title: 'Bakery Window',
+        caption: 'Paper-wrapped loaves and easy laughter spilling out onto the evening curb.',
+        env: 'tunnel-local',
+        drift: 'ken-burns-a'
       },
       {
-        id: 'slot-08',
+        id: 'stop-08',
         num: '08',
-        meta: '08:05 PM · ST. MARKS PL, EAST VILLAGE',
-        title: 'Sidewalk Glow',
-        ratioTag: '16:9 WIDE · PHOTO',
-        note: 'Friends lingering outside a warm storefront at dusk.'
+        station: 'ST MARKS PL',
+        time: '21:45',
+        borough: 'EAST VILLAGE · 09:45 PM',
+        title: 'Bodega Glow',
+        caption: 'Friends lingering beneath warm fluorescent awning light after dinner.',
+        env: 'tunnel-express',
+        drift: 'ken-burns-b'
       },
       {
-        id: 'slot-09',
+        id: 'stop-09',
         num: '09',
-        meta: '10:45 PM · 125TH ST, HARLEM',
-        title: 'Last Stop',
-        ratioTag: '4:5 PORTRAIT · PHOTO',
-        note: 'One last conversation under the corner deli light.'
+        station: 'ATLANTIC AVE',
+        time: '23:45',
+        borough: 'DOWNTOWN BROOKLYN · 11:45 PM',
+        title: 'Last Transfer',
+        caption: 'One final shared smile before heading down different stairs toward home.',
+        env: 'tunnel-night',
+        drift: 'ken-burns-a'
       }
     ];
 
-    const slotMediaUrls = {};
+    // Stores uploaded media objects per stop index: { url, type: 'video'|'image', name }
+    const stopMedia = {};
 
+    // Train Physics & Motion-Locked Door State
+    const TransitState = {
+      position: 0,           // Continuous stop index: 0.0 to 8.0
+      velocity: 0,           // Stops per second (0 = completely stopped)
+      isHolding: false,      // User is actively holding mouse/touch/Spacebar
+      targetStopIndex: null, // Non-null when auto-riding via FIND station dot click
+      doorsOpen: 1,          // 0.0 (locked closed) to 1.0 (fully open at platform)
+      doorPhase: 'open',     // 'open' | 'closing' | 'locked' | 'opening'
+      currentStopIndex: 0,
+      hasDepartedOnce: false,
+      lastClackAccum: 0
+    };
+
+    /**
+     * Web Audio API Procedural NYC Subway Soundscape:
+     * Low traction motor / rail rumble, periodic rail-joint clacks, air-brake hiss, and MTA two-tone door chime.
+     */
+    const SubwayAudio = (() => {
+      let ctx = null;
+      let enabled = false;
+      let rumbleGain = null;
+      let filterNode = null;
+      let motorOsc = null;
+      let motorGain = null;
+
+      function init() {
+        if (ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        ctx = new AudioCtx();
+
+        // Warm brown-noise rail rumble generator
+        const bufferSize = 2 * ctx.sampleRate;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = output[i];
+          output[i] *= 2.5;
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        filterNode = ctx.createBiquadFilter();
+        filterNode.type = 'lowpass';
+        filterNode.frequency.value = 60;
+
+        rumbleGain = ctx.createGain();
+        rumbleGain.gain.value = 0.0001;
+
+        whiteNoise.connect(filterNode);
+        filterNode.connect(rumbleGain);
+        rumbleGain.connect(ctx.destination);
+        whiteNoise.start(0);
+
+        // Subtle R160 VVVF Propulsion Inverter Hum
+        motorOsc = ctx.createOscillator();
+        motorOsc.type = 'triangle';
+        motorOsc.frequency.value = 110;
+        motorGain = ctx.createGain();
+        motorGain.gain.value = 0.0001;
+        motorOsc.connect(motorGain);
+        motorGain.connect(ctx.destination);
+        motorOsc.start(0);
+      }
+
+      function toggle() {
+        init();
+        if (!ctx) {
+          showToast('Audio unavailable in this browser');
+          return false;
+        }
+        enabled = !enabled;
+        if (enabled && ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        if (rumbleGain && ctx) {
+          rumbleGain.gain.setTargetAtTime(enabled ? 0.02 : 0.0001, ctx.currentTime, 0.2);
+        }
+        if (!enabled && motorGain && ctx) {
+          motorGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.1);
+        }
+        return enabled;
+      }
+
+      function updateSpeed(normSpeed) {
+        if (!enabled || !ctx || !rumbleGain || !filterNode || !motorOsc || !motorGain) return;
+        const targetGain = 0.014 + normSpeed * 0.075;
+        const targetFreq = 56 + normSpeed * 110;
+        rumbleGain.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.12);
+        filterNode.frequency.setTargetAtTime(targetFreq, ctx.currentTime, 0.12);
+
+        const pitch = 95 + normSpeed * 220;
+        motorOsc.frequency.setTargetAtTime(pitch, ctx.currentTime, 0.12);
+        motorGain.gain.setTargetAtTime(normSpeed > 0.02 ? 0.004 + normSpeed * 0.012 : 0.0001, ctx.currentTime, 0.12);
+      }
+
+      function playRailClack() {
+        if (!enabled || !ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.09].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(92, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(38, now + offset + 0.055);
+          gain.gain.setValueAtTime(0.032, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.065);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.07);
+        });
+      }
+
+      function playDoorChime(opening) {
+        if (!enabled || !ctx) return;
+        const now = ctx.currentTime;
+        const notes = opening ? [587.33, 440.0] : [440.0, 349.23]; // Classic NYC subway two-tone chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.18 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.48);
+        });
+      }
+
+      return { toggle, updateSpeed, playRailClack, playDoorChime, isEnabled: () => enabled };
+    })();
+
+    /**
+     * 60fps Exterior World Canvas (Clearly visible right through the transparent door windows!):
+     * Renders realistic NYC subway tunnels (concrete columns, trackside conduit pipes, warm sodium-vapor
+     * lights, passing tiled express stations) and sunlit elevated tracks (steel bridge trusses, city
+     * skyline silhouettes, golden-hour/dawn sky) driven directly by live train velocity.
+     */
+    function initTransitCanvas() {
+      const canvas = document.getElementById('transit-world-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let trackOffset = 0;
+
+      const columns = Array.from({ length: 16 }, (_, i) => ({
+        pos: i / 16,
+        amberLamp: i % 4 === 1,
+        redSignal: i === 7,
+        tiledPillar: i % 5 === 2
+      }));
+
+      const skylineBlocks = Array.from({ length: 22 }, (_, i) => ({
+        pos: i / 22,
+        wRatio: 0.042 + ((i * 19) % 5) * 0.011,
+        hRatio: 0.18 + ((i * 29) % 7) * 0.048,
+        hasWaterTower: i % 4 === 1,
+        isBrownstone: i % 2 === 0,
+        litWindowSeed: (i * 13) % 7
+      }));
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, window.innerWidth);
+        height = Math.max(1, window.innerHeight);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      let lastTime = performance.now();
+
+      function render(now) {
+        const dt = Math.min(0.05, (now - lastTime) * 0.001);
+        lastTime = now;
+
+        const normSpeed = Math.min(1, Math.abs(TransitState.velocity) / 0.52);
+        const signedNorm = TransitState.velocity / 0.52;
+        trackOffset = (trackOffset + signedNorm * 1.45 * dt + 100) % 1;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const activeStop = STOPS[TransitState.currentStopIndex] || STOPS[0];
+        const isElevated = activeStop.env === 'elevated-dawn' || activeStop.env === 'elevated-golden';
+
+        if (isElevated) {
+          // Sunlit Elevated NYC Viaduct & Skyline Atmosphere
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+          if (activeStop.env === 'elevated-dawn') {
+            skyGrad.addColorStop(0, '#1D2939');
+            skyGrad.addColorStop(0.52, '#5F6E82');
+            skyGrad.addColorStop(1, '#E0A96D');
+          } else {
+            skyGrad.addColorStop(0, '#22283A');
+            skyGrad.addColorStop(0.48, '#A96548');
+            skyGrad.addColorStop(1, '#F1BC6E');
+          }
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Distant Manhattan / Brooklyn Skyline Silhouettes
+          const skyParallax = (trackOffset * 0.35) % 1;
+          skylineBlocks.forEach((b) => {
+            const p = (skyParallax + b.pos) % 1;
+            const bw = width * b.wRatio;
+            const bh = height * b.hRatio;
+            const bx = width - p * (width + bw * 2) + bw;
+            const by = height * 0.72 - bh;
+
+            ctx.fillStyle = 'rgba(20, 22, 28, 0.85)';
+            ctx.fillRect(bx, by, bw * 0.9, bh);
+
+            ctx.fillStyle = 'rgba(255, 214, 145, 0.28)';
+            ctx.fillRect(bx + bw * 0.22, by + bh * 0.24, 3, 5);
+            ctx.fillRect(bx + bw * 0.56, by + bh * 0.38, 3, 5);
+
+            if (b.hasWaterTower) {
+              const tw = Math.max(10, bw * 0.26);
+              const th = Math.max(12, tw * 1.15);
+              const tx = bx + bw * 0.32;
+              const ty = by - th - 5;
+              ctx.strokeStyle = 'rgba(20, 22, 28, 0.9)';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(tx + 2, ty + th);
+              ctx.lineTo(tx, by);
+              ctx.moveTo(tx + tw - 2, ty + th);
+              ctx.lineTo(tx + tw, by);
+              ctx.stroke();
+
+              ctx.fillStyle = 'rgba(26, 24, 24, 0.92)';
+              ctx.fillRect(tx, ty, tw, th);
+              ctx.beginPath();
+              ctx.moveTo(tx - 1, ty);
+              ctx.lineTo(tx + tw * 0.5, ty - 5);
+              ctx.lineTo(tx + tw + 1, ty);
+              ctx.closePath();
+              ctx.fill();
+            }
+          });
+
+          // Passing Elevated Steel Bridge Trusses
+          columns.forEach((col) => {
+            const p = (trackOffset + col.pos) % 1;
+            const x = width - p * (width + 240) + 120;
+            ctx.fillStyle = 'rgba(18, 20, 24, 0.9)';
+            ctx.fillRect(x - 8, 0, 16, height);
+
+            ctx.strokeStyle = 'rgba(24, 26, 30, 0.72)';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(x, height * 0.14);
+            ctx.lineTo(x + 135, height * 0.82);
+            ctx.stroke();
+          });
+
+          ctx.fillStyle = 'rgba(14, 15, 18, 0.95)';
+          ctx.fillRect(0, height * 0.72, width, height * 0.28);
+        } else {
+          // Underground NYC Subway Tunnel Wall, Conduit Pipes & Sodium-Vapor Lamps
+          const tunGrad = ctx.createLinearGradient(0, 0, 0, height);
+          tunGrad.addColorStop(0, '#070706');
+          tunGrad.addColorStop(0.5, '#131210');
+          tunGrad.addColorStop(1, '#080706');
+          ctx.fillStyle = tunGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Horizontal Trackside Conduit Pipes
+          ctx.strokeStyle = 'rgba(46, 43, 39, 0.65)';
+          ctx.lineWidth = 3;
+          [0.24, 0.29, 0.68, 0.73].forEach((ry) => {
+            ctx.beginPath();
+            ctx.moveTo(0, height * ry);
+            ctx.lineTo(width, height * ry);
+            ctx.stroke();
+          });
+
+          // Passing Concrete Support Columns, Local Express Wall Tiles & Amber Tunnel Lamps
+          columns.forEach((col) => {
+            const p = (trackOffset + col.pos) % 1;
+            const x = width - p * (width + 220) + 110;
+            const streakW = 24 + normSpeed * 95;
+
+            if (col.tiledPillar && activeStop.env === 'tunnel-local') {
+              ctx.fillStyle = 'rgba(195, 188, 174, 0.16)';
+              ctx.fillRect(x - streakW * 0.8, height * 0.22, streakW * 1.6, height * 0.52);
+            }
+
+            ctx.fillStyle = 'rgba(28, 26, 24, 0.92)';
+            ctx.fillRect(x - streakW * 0.45, 0, streakW * 0.9, height);
+
+            if (col.amberLamp) {
+              const lampW = 14 + normSpeed * 120;
+              const glow = ctx.createRadialGradient(x, height * 0.34, 2, x, height * 0.34, lampW * 1.25);
+              glow.addColorStop(0, 'rgba(255, 224, 172, 0.92)');
+              glow.addColorStop(0.35, 'rgba(200, 152, 92, 0.34)');
+              glow.addColorStop(1, 'rgba(200, 152, 92, 0)');
+              ctx.fillStyle = glow;
+              ctx.fillRect(x - lampW * 1.3, height * 0.12, lampW * 2.6, height * 0.48);
+            }
+
+            if (col.redSignal) {
+              const sigGlow = ctx.createRadialGradient(x + 14, height * 0.46, 1, x + 14, height * 0.46, 36);
+              sigGlow.addColorStop(0, 'rgba(235, 78, 56, 0.92)');
+              sigGlow.addColorStop(0.5, 'rgba(200, 65, 45, 0.28)');
+              sigGlow.addColorStop(1, 'rgba(200, 65, 45, 0)');
+              ctx.fillStyle = sigGlow;
+              ctx.fillRect(x - 24, height * 0.34, 76, 68);
+            }
+          });
+        }
+
+        // Physical Carriage Body Sway & Rail-Joint Bounce proportional to train speed
+        const swayLayer = document.getElementById('carriage-sway-layer');
+        if (swayLayer) {
+          const t = now * 0.001;
+          const amp = normSpeed * 4.2;
+          const sx = Math.sin(t * 2.1) * amp;
+          const sy = Math.cos(t * 4.3) * (amp * 0.55);
+          swayLayer.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    /**
+     * Show Temporary Toast Message
+     */
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -343,407 +1326,736 @@
       }, 2400);
     }
 
-    function updateResetVisibility() {
-      const count = Object.keys(slotMediaUrls).length;
-      const clearAllBtn = document.getElementById('clear-all-btn');
-      if (clearAllBtn) {
-        clearAllBtn.classList.toggle('hidden', count === 0);
+    /**
+     * Render Active Station Content onto the Platform Frame Behind the Double Doors
+     */
+    function renderStopToPlatform(index) {
+      const stop = STOPS[index];
+      if (!stop) return;
+
+      const stationCodeEl = document.getElementById('platform-station-code');
+      const titleEl = document.getElementById('platform-title');
+      const metaEl = document.getElementById('platform-meta');
+      const captionEl = document.getElementById('platform-caption');
+      const emptyBadgeEl = document.getElementById('empty-slot-badge');
+
+      const frameEl = document.getElementById('platform-frame');
+      const emptyUi = document.getElementById('empty-slot-ui');
+      const mediaStage = document.getElementById('platform-media-stage');
+      const replaceBtn = document.getElementById('platform-replace-btn');
+      const screenHint = document.getElementById('platform-screen-hint');
+
+      stationCodeEl.textContent = `${stop.station} · ${stop.time}`;
+      titleEl.textContent = stop.title;
+      metaEl.textContent = stop.borough;
+      captionEl.textContent = stop.caption;
+      emptyBadgeEl.textContent = `STOP ${stop.num} · 5S VIDEO LOOP OR 35MM PHOTO`;
+
+      const media = stopMedia[index];
+      mediaStage.innerHTML = '';
+
+      if (media) {
+        frameEl.classList.remove('border-dashed');
+        frameEl.classList.add('border-solid');
+        emptyUi.classList.add('hidden');
+        mediaStage.classList.remove('hidden');
+        replaceBtn.classList.remove('hidden');
+        screenHint.classList.remove('hidden');
+
+        if (media.type === 'video') {
+          const video = document.createElement('video');
+          video.src = media.url;
+          video.autoplay = true;
+          video.loop = true;
+          video.muted = true; // Muted silent loop on platform; plays with sound in Screening Lightbox
+          video.playsInline = true;
+          video.className = 'w-full h-full object-cover emulsion-grade';
+          mediaStage.appendChild(video);
+          video.play().catch(() => {});
+        } else {
+          const img = document.createElement('img');
+          img.src = media.url;
+          img.alt = stop.title;
+          img.className = `w-full h-full object-cover emulsion-grade ${stop.drift}`;
+          mediaStage.appendChild(img);
+        }
+      } else {
+        frameEl.classList.add('border-dashed');
+        frameEl.classList.remove('border-solid');
+        emptyUi.classList.remove('hidden');
+        mediaStage.classList.add('hidden');
+        replaceBtn.classList.add('hidden');
+        screenHint.classList.add('hidden');
       }
     }
 
     /**
-     * Generates a tactile 35mm film frame with corner crop marks and quiet upload prompt
+     * Mount Uploaded 5-Second Video or Photo File to Current Stop
      */
-    function createMediaFrameHTML(slot, aspectClass, driftVariant = 'ken-burns-a') {
-      return `
-        <div class="media-slot group relative rounded-[3px] overflow-hidden border border-dashed border-filmEdge hover:border-stoneMuted/80 bg-darkroomSoft frame-halation frame-inner-vignette transition-colors cursor-pointer ${aspectClass}"
-             data-slot-id="${slot.id}"
-             data-drift="${driftVariant}"
-             tabindex="0"
-             role="button"
-             aria-label="Add photo or video for Frame ${slot.num}: ${slot.title}">
-
-          <input type="file"
-                 accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm"
-                 class="slot-file-input hidden" />
-
-          <!-- Subtle Corner Crop Marks -->
-          <span class="pointer-events-none absolute top-3 left-3 z-20 w-2.5 h-2.5 border-t border-l border-cream/25"></span>
-          <span class="pointer-events-none absolute top-3 right-3 z-20 w-2.5 h-2.5 border-t border-r border-cream/25"></span>
-          <span class="pointer-events-none absolute bottom-3 left-3 z-20 w-2.5 h-2.5 border-b border-l border-cream/25"></span>
-          <span class="pointer-events-none absolute bottom-3 right-3 z-20 w-2.5 h-2.5 border-b border-r border-cream/25"></span>
-
-          <!-- Hover Replace / Clear Controls -->
-          <div class="slot-actions edit-only hidden absolute top-3.5 right-3.5 z-30 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-            <button type="button" class="replace-btn px-2.5 py-1 rounded bg-darkroom/85 hover:bg-amberTimestamp text-cream font-mono text-[9px] tracking-[0.16em] uppercase border border-filmEdge transition-colors cursor-pointer">
-              Replace
-            </button>
-            <button type="button" class="clear-btn px-2.5 py-1 rounded bg-darkroom/85 hover:bg-stone-800 text-creamNote hover:text-cream font-mono text-[9px] tracking-[0.16em] uppercase border border-filmEdge transition-colors cursor-pointer">
-              Clear
-            </button>
-          </div>
-
-          <!-- Quiet Darkroom Placeholder UI -->
-          <div class="media-slot-empty-ui absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center select-none transition-opacity">
-            <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-stoneMuted mb-2">
-              ${slot.num} · ${slot.ratioTag}
-            </span>
-            <span class="edit-only font-sans text-xs text-creamNote/80 group-hover:text-cream transition-colors">
-              + Add photo or loop
-            </span>
-          </div>
-
-          <!-- Container where uploaded <img> or <video> is mounted -->
-          <div class="slot-media-stage absolute inset-0 z-10 hidden overflow-hidden bg-darkroom"></div>
-        </div>
-      `;
-    }
-
-    /**
-     * Generates the quiet, monograph-style caption footer beneath a frame
-     */
-    function createQuietCaptionHTML(slot) {
-      return `
-        <div class="mt-3.5 space-y-1">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 contenteditable="true" class="font-display italic text-[19px] sm:text-[21px] font-normal text-cream leading-snug">
-              ${slot.title}
-            </h2>
-            <span contenteditable="true" class="font-mono text-[10px] tracking-[0.18em] uppercase text-stoneMuted">
-              ${slot.meta}
-            </span>
-          </div>
-          <p contenteditable="true" class="font-sans text-[13px] font-normal leading-relaxed text-creamNote">
-            ${slot.note}
-          </p>
-        </div>
-      `;
-    }
-
-    /**
-     * Build the 9-Slot Monograph Stream with generous negative space & only 2 single-line pauses
-     */
-    function buildEssayStream() {
-      const stream = document.getElementById('essay-stream');
-
-      // 1. FRAME 01 — Opening Wide (16:9)
-      const sec1 = document.createElement('section');
-      sec1.className = 'essay-reveal';
-      sec1.innerHTML = `
-        ${createMediaFrameHTML(SLOTS[0], 'aspect-[16/10] sm:aspect-[16/9]', 'ken-burns-a')}
-        ${createQuietCaptionHTML(SLOTS[0])}
-      `;
-      stream.appendChild(sec1);
-
-      // 2. FRAMES 02 & 03 — Paired 4:5 Portrait Frames
-      const sec23 = document.createElement('section');
-      sec23.className = 'essay-reveal';
-      sec23.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div>
-            ${createMediaFrameHTML(SLOTS[1], 'aspect-[4/5]', 'ken-burns-b')}
-            ${createQuietCaptionHTML(SLOTS[1])}
-          </div>
-          <div class="md:mt-16">
-            ${createMediaFrameHTML(SLOTS[2], 'aspect-[4/5]', 'ken-burns-a')}
-            ${createQuietCaptionHTML(SLOTS[2])}
-          </div>
-        </div>
-      `;
-      stream.appendChild(sec23);
-
-      // Whisper-Quiet Observational Pause 1
-      const pause1 = document.createElement('aside');
-      pause1.className = 'essay-reveal py-4 text-center';
-      pause1.innerHTML = `
-        <p contenteditable="true" class="font-display italic text-lg sm:text-xl text-stoneMuted font-normal tracking-wide">
-          “A city measured in shared glances.”
-        </p>
-      `;
-      stream.appendChild(pause1);
-
-      // 3. FRAME 04 — Midday Wide (16:9)
-      const sec4 = document.createElement('section');
-      sec4.className = 'essay-reveal';
-      sec4.innerHTML = `
-        ${createMediaFrameHTML(SLOTS[3], 'aspect-[16/10] sm:aspect-[16/9]', 'ken-burns-b')}
-        ${createQuietCaptionHTML(SLOTS[3])}
-      `;
-      stream.appendChild(sec4);
-
-      // 4. FRAME 05 — Offset Solo Portrait (4:5)
-      const sec5 = document.createElement('section');
-      sec5.className = 'essay-reveal';
-      sec5.innerHTML = `
-        <div class="max-w-md mx-auto md:ml-[12%] md:mr-auto">
-          ${createMediaFrameHTML(SLOTS[4], 'aspect-[4/5]', 'ken-burns-a')}
-          ${createQuietCaptionHTML(SLOTS[4])}
-        </div>
-      `;
-      stream.appendChild(sec5);
-
-      // 5. FRAMES 06 & 07 — Golden Hour Asymmetric Pair (3:2 Left + 4:5 Right)
-      const sec67 = document.createElement('section');
-      sec67.className = 'essay-reveal';
-      sec67.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          <div class="lg:col-span-7">
-            ${createMediaFrameHTML(SLOTS[5], 'aspect-[3/2]', 'ken-burns-b')}
-            ${createQuietCaptionHTML(SLOTS[5])}
-          </div>
-          <div class="lg:col-span-5 lg:mt-16">
-            ${createMediaFrameHTML(SLOTS[6], 'aspect-[4/5]', 'ken-burns-a')}
-            ${createQuietCaptionHTML(SLOTS[6])}
-          </div>
-        </div>
-      `;
-      stream.appendChild(sec67);
-
-      // Whisper-Quiet Observational Pause 2
-      const pause2 = document.createElement('aside');
-      pause2.className = 'essay-reveal py-4 text-center';
-      pause2.innerHTML = `
-        <p contenteditable="true" class="font-display italic text-lg sm:text-xl text-stoneMuted font-normal tracking-wide">
-          “Eight million separate routes, crossing on the same block.”
-        </p>
-      `;
-      stream.appendChild(pause2);
-
-      // 6. FRAME 08 — Blue Hour Wide (16:9)
-      const sec8 = document.createElement('section');
-      sec8.className = 'essay-reveal';
-      sec8.innerHTML = `
-        ${createMediaFrameHTML(SLOTS[7], 'aspect-[16/10] sm:aspect-[16/9]', 'ken-burns-b')}
-        ${createQuietCaptionHTML(SLOTS[7])}
-      `;
-      stream.appendChild(sec8);
-
-      // 7. FRAME 09 — Closing Solo Portrait (4:5)
-      const sec9 = document.createElement('section');
-      sec9.className = 'essay-reveal';
-      sec9.innerHTML = `
-        <div class="max-w-md mx-auto md:mr-[12%] md:ml-auto">
-          ${createMediaFrameHTML(SLOTS[8], 'aspect-[4/5]', 'ken-burns-a')}
-          ${createQuietCaptionHTML(SLOTS[8])}
-        </div>
-      `;
-      stream.appendChild(sec9);
-    }
-
-    /**
-     * Mounts an uploaded image or video file into a 35mm slot
-     */
-    function mountFileToSlot(slotEl, file) {
+    function handleMediaUpload(file, stopIdx = TransitState.currentStopIndex) {
       if (!file) return;
       const isVideo = file.type.startsWith('video/');
       const isImage = file.type.startsWith('image/');
 
       if (!isVideo && !isImage) {
-        showToast('Choose an image (JPG, PNG, WEBP) or video (MP4, MOV, WEBM).');
+        showToast('Choose a video (MP4, MOV, WEBM) or photo (JPG, PNG, WEBP).');
         return;
       }
 
-      const slotId = slotEl.dataset.slotId;
-      const driftClass = slotEl.dataset.drift || 'ken-burns-a';
-      const stage = slotEl.querySelector('.slot-media-stage');
-      const emptyUi = slotEl.querySelector('.media-slot-empty-ui');
-      const actions = slotEl.querySelector('.slot-actions');
-
-      if (slotMediaUrls[slotId]) {
-        URL.revokeObjectURL(slotMediaUrls[slotId]);
+      if (stopMedia[stopIdx] && stopMedia[stopIdx].url) {
+        URL.revokeObjectURL(stopMedia[stopIdx].url);
       }
 
-      const url = URL.createObjectURL(file);
-      slotMediaUrls[slotId] = url;
+      stopMedia[stopIdx] = {
+        url: URL.createObjectURL(file),
+        type: isVideo ? 'video' : 'image',
+        name: file.name
+      };
 
-      stage.innerHTML = '';
+      document.getElementById('reset-all-btn').classList.remove('hidden');
 
-      if (isVideo) {
+      if (stopIdx === TransitState.currentStopIndex) {
+        renderStopToPlatform(stopIdx);
+      }
+      showToast(`Added to Stop ${STOPS[stopIdx].num} (${STOPS[stopIdx].station})`);
+    }
+
+    /**
+     * Format Seconds into MM:SS Timecode
+     */
+    function formatTimecode(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    /**
+     * Cinema-Grade 35mm Fullscreen Screening Lightbox
+     * Launches ONLY when stopped at a platform with doors open and clicking a populated frame.
+     */
+    let activeLightboxVideo = null;
+
+    function openScreeningLightbox(stopIdx) {
+      // Strictly block opening while train is moving or doors are not open
+      if (TransitState.velocity > 0.001 || TransitState.doorsOpen <= 0.45) return;
+
+      const media = stopMedia[stopIdx];
+      const stop = STOPS[stopIdx];
+      if (!media || !stop) return;
+
+      const lightbox = document.getElementById('screening-lightbox');
+      const container = document.getElementById('lightbox-media-container');
+      const videoControls = document.getElementById('lightbox-video-controls');
+      const stationEl = document.getElementById('lightbox-station');
+      const typeTagEl = document.getElementById('lightbox-type-tag');
+      const titleEl = document.getElementById('lightbox-title');
+      const captionEl = document.getElementById('lightbox-caption');
+
+      stationEl.textContent = `${stop.station} · ${stop.time}`;
+      titleEl.textContent = stop.title;
+      captionEl.textContent = stop.caption;
+      container.innerHTML = '';
+      activeLightboxVideo = null;
+
+      if (media.type === 'video') {
+        typeTagEl.textContent = '35MM MOTION LOOP';
+        videoControls.classList.remove('hidden');
+
         const video = document.createElement('video');
-        video.src = url;
-        video.autoplay = true;
+        video.src = media.url;
         video.loop = true;
-        video.muted = true;
+        video.autoplay = true;
+        video.muted = false;
         video.playsInline = true;
-        video.className = 'w-full h-full object-cover emulsion-grade';
-        stage.appendChild(video);
-        video.play().catch(() => {});
+        video.className = 'w-full h-full object-contain emulsion-grade';
+        container.appendChild(video);
+        activeLightboxVideo = video;
+
+        const playBtn = document.getElementById('lb-play-btn');
+        const muteBtn = document.getElementById('lb-mute-btn');
+        const scrubberFill = document.getElementById('lb-scrubber-fill');
+        const timecodeEl = document.getElementById('lb-timecode');
+
+        playBtn.textContent = 'Pause';
+        muteBtn.textContent = 'Sound: On';
+        scrubberFill.style.width = '0%';
+
+        video.addEventListener('timeupdate', () => {
+          const dur = video.duration || 5;
+          const pct = Math.min(100, (video.currentTime / dur) * 100);
+          scrubberFill.style.width = `${pct}%`;
+          timecodeEl.textContent = `${formatTimecode(video.currentTime)} / ${formatTimecode(dur)}`;
+        });
+
+        video.addEventListener('loadedmetadata', () => {
+          timecodeEl.textContent = `00:00 / ${formatTimecode(video.duration || 5)}`;
+        });
+
+        video.play().catch(() => {
+          video.muted = true;
+          muteBtn.textContent = 'Sound: Off';
+          video.play().catch(() => {});
+        });
       } else {
+        typeTagEl.textContent = '35MM STILL FRAME';
+        videoControls.classList.add('hidden');
+
         const img = document.createElement('img');
-        img.src = url;
-        img.alt = `Frame ${slotId}`;
-        img.className = `w-full h-full object-cover emulsion-grade ${driftClass}`;
-        stage.appendChild(img);
+        img.src = media.url;
+        img.alt = stop.title;
+        img.className = 'w-full h-full object-contain emulsion-grade';
+        container.appendChild(img);
       }
 
-      slotEl.classList.remove('border-dashed');
-      slotEl.classList.add('border-solid');
-      emptyUi.classList.add('hidden');
-      stage.classList.remove('hidden');
-      actions.classList.remove('hidden');
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      requestAnimationFrame(() => {
+        lightbox.classList.remove('opacity-0');
+        lightbox.classList.add('opacity-100');
+      });
+    }
 
-      updateResetVisibility();
-      showToast(`Frame ${slotId.replace('slot-', '')} updated`);
+    function closeScreeningLightbox() {
+      const lightbox = document.getElementById('screening-lightbox');
+      const container = document.getElementById('lightbox-media-container');
+      if (lightbox.classList.contains('hidden')) return;
+
+      if (activeLightboxVideo) {
+        activeLightboxVideo.pause();
+        activeLightboxVideo = null;
+      }
+
+      lightbox.classList.remove('opacity-100');
+      lightbox.classList.add('opacity-0');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        container.innerHTML = '';
+      }, 260);
     }
 
     /**
-     * Clears media from a 35mm slot back to its placeholder state
+     * Wire Up Lightbox Video Transport Controls & Keyboard Shortcuts
      */
-    function clearSlot(slotEl) {
-      const slotId = slotEl.dataset.slotId;
-      const stage = slotEl.querySelector('.slot-media-stage');
-      const emptyUi = slotEl.querySelector('.media-slot-empty-ui');
-      const actions = slotEl.querySelector('.slot-actions');
-      const fileInput = slotEl.querySelector('.slot-file-input');
+    function initLightboxControls() {
+      const lightbox = document.getElementById('screening-lightbox');
+      const closeBtn = document.getElementById('lightbox-close-btn');
+      const playBtn = document.getElementById('lb-play-btn');
+      const restartBtn = document.getElementById('lb-restart-btn');
+      const muteBtn = document.getElementById('lb-mute-btn');
+      const scrubberTrack = document.getElementById('lb-scrubber-track');
 
-      if (slotMediaUrls[slotId]) {
-        URL.revokeObjectURL(slotMediaUrls[slotId]);
-        delete slotMediaUrls[slotId];
-      }
+      closeBtn.addEventListener('click', closeScreeningLightbox);
 
-      stage.innerHTML = '';
-      stage.classList.add('hidden');
-      emptyUi.classList.remove('hidden');
-      actions.classList.add('hidden');
-      slotEl.classList.add('border-dashed');
-      if (fileInput) fileInput.value = '';
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeScreeningLightbox();
+        }
+      });
 
-      updateResetVisibility();
+      playBtn.addEventListener('click', () => {
+        if (!activeLightboxVideo) return;
+        if (activeLightboxVideo.paused) {
+          activeLightboxVideo.play();
+          playBtn.textContent = 'Pause';
+        } else {
+          activeLightboxVideo.pause();
+          playBtn.textContent = 'Play';
+        }
+      });
+
+      restartBtn.addEventListener('click', () => {
+        if (!activeLightboxVideo) return;
+        activeLightboxVideo.currentTime = 0;
+        activeLightboxVideo.play();
+        playBtn.textContent = 'Pause';
+      });
+
+      muteBtn.addEventListener('click', () => {
+        if (!activeLightboxVideo) return;
+        activeLightboxVideo.muted = !activeLightboxVideo.muted;
+        muteBtn.textContent = activeLightboxVideo.muted ? 'Sound: Off' : 'Sound: On';
+      });
+
+      scrubberTrack.addEventListener('click', (e) => {
+        if (!activeLightboxVideo || !activeLightboxVideo.duration) return;
+        const rect = scrubberTrack.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        activeLightboxVideo.currentTime = ratio * activeLightboxVideo.duration;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeScreeningLightbox();
+        } else if (e.key === ' ' && activeLightboxVideo) {
+          e.preventDefault();
+          playBtn.click();
+        } else if ((e.key === 'm' || e.key === 'M') && activeLightboxVideo) {
+          e.preventDefault();
+          muteBtn.click();
+        }
+      });
     }
 
     /**
-     * Wire up click-to-upload, drag-and-drop, replace/clear controls, and Preview Mode
+     * Wire Up Platform Frame Interactions, Inline Text Persistence, Overhead Route Dots & Controls
      */
-    function initInteractiveSlots() {
-      document.querySelectorAll('.media-slot').forEach((slotEl) => {
-        const fileInput = slotEl.querySelector('.slot-file-input');
-        const replaceBtn = slotEl.querySelector('.replace-btn');
-        const clearBtn = slotEl.querySelector('.clear-btn');
+    function initPlatformAndControls() {
+      const frameEl = document.getElementById('platform-frame');
+      const fileInput = document.getElementById('slot-file-input');
+      const replaceBtn = document.getElementById('platform-replace-btn');
+      const resetAllBtn = document.getElementById('reset-all-btn');
+      const previewToggle = document.getElementById('preview-toggle');
+      const previewLabel = document.getElementById('preview-label');
+      const previewDot = document.getElementById('preview-dot');
+      const soundToggle = document.getElementById('sound-toggle');
+      const soundLabel = document.getElementById('sound-label');
+      const soundDot = document.getElementById('sound-dot');
 
-        slotEl.addEventListener('click', (e) => {
-          if (document.body.classList.contains('preview-mode')) return;
-          if (e.target.closest('.replace-btn') || e.target.closest('.clear-btn')) return;
-          const hasMedia = !slotEl.querySelector('.slot-media-stage').classList.contains('hidden');
-          if (!hasMedia) {
-            fileInput.click();
-          }
-        });
+      // Clicking the platform frame is ONLY permitted when train is stopped and doors are open
+      frameEl.addEventListener('click', (e) => {
+        if (TransitState.velocity > 0.001 || TransitState.doorsOpen <= 0.45) return;
+        if (e.target.closest('#platform-replace-btn')) return;
 
-        slotEl.addEventListener('keydown', (e) => {
-          if (document.body.classList.contains('preview-mode')) return;
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            fileInput.click();
-          }
-        });
+        const hasMedia = Boolean(stopMedia[TransitState.currentStopIndex]);
+        if (hasMedia) {
+          openScreeningLightbox(TransitState.currentStopIndex);
+          return;
+        }
 
-        fileInput.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) {
-            mountFileToSlot(slotEl, e.target.files[0]);
-          }
-        });
-
-        replaceBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        if (!document.body.classList.contains('preview-mode')) {
           fileInput.click();
-        });
+        }
+      });
 
-        clearBtn.addEventListener('click', (e) => {
+      frameEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          frameEl.click();
+        }
+      });
+
+      replaceBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (TransitState.velocity > 0.001 || TransitState.doorsOpen <= 0.45) return;
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleMediaUpload(e.target.files[0], TransitState.currentStopIndex);
+          fileInput.value = '';
+        }
+      });
+
+      // Drag-and-Drop onto Platform Frame (when stopped & doors open)
+      ['dragenter', 'dragover'].forEach((evt) => {
+        frameEl.addEventListener(evt, (e) => {
+          e.preventDefault();
           e.stopPropagation();
-          clearSlot(slotEl);
-          showToast('Frame cleared');
-        });
-
-        ['dragenter', 'dragover'].forEach((evtName) => {
-          slotEl.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (!document.body.classList.contains('preview-mode')) {
-              slotEl.classList.add('drop-active');
-            }
-          });
-        });
-
-        ['dragleave', 'drop'].forEach((evtName) => {
-          slotEl.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            slotEl.classList.remove('drop-active');
-          });
-        });
-
-        slotEl.addEventListener('drop', (e) => {
-          if (document.body.classList.contains('preview-mode')) return;
-          const files = e.dataTransfer && e.dataTransfer.files;
-          if (files && files[0]) {
-            mountFileToSlot(slotEl, files[0]);
+          if (!document.body.classList.contains('preview-mode') && TransitState.doorsOpen > 0.45) {
+            frameEl.classList.add('drop-active');
           }
         });
       });
 
-      const clearAllBtn = document.getElementById('clear-all-btn');
-      if (clearAllBtn) {
-        clearAllBtn.addEventListener('click', () => {
-          document.querySelectorAll('.media-slot').forEach((slotEl) => clearSlot(slotEl));
-          showToast('All frames reset');
+      ['dragleave', 'drop'].forEach((evt) => {
+        frameEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          frameEl.classList.remove('drop-active');
         });
-      }
+      });
 
-      const previewToggle = document.getElementById('preview-toggle');
-      const previewLabel = document.getElementById('preview-label');
-      const previewDot = document.getElementById('preview-dot');
+      frameEl.addEventListener('drop', (e) => {
+        if (document.body.classList.contains('preview-mode') || TransitState.doorsOpen <= 0.45) return;
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          handleMediaUpload(files[0], TransitState.currentStopIndex);
+        }
+      });
 
+      // Persist inline edits back to STOPS array
+      document.getElementById('platform-station-code').addEventListener('input', (e) => {
+        const idx = TransitState.currentStopIndex;
+        const parts = e.target.textContent.split('·');
+        if (parts[0]) STOPS[idx].station = parts[0].trim();
+        if (parts[1]) STOPS[idx].time = parts[1].trim();
+      });
+
+      document.getElementById('platform-title').addEventListener('input', (e) => {
+        STOPS[TransitState.currentStopIndex].title = e.target.textContent.trim();
+      });
+
+      document.getElementById('platform-meta').addEventListener('input', (e) => {
+        STOPS[TransitState.currentStopIndex].borough = e.target.textContent.trim();
+      });
+
+      document.getElementById('platform-caption').addEventListener('input', (e) => {
+        STOPS[TransitState.currentStopIndex].caption = e.target.textContent.trim();
+      });
+
+      // Reset All Uploaded Media
+      resetAllBtn.addEventListener('click', () => {
+        Object.keys(stopMedia).forEach((key) => {
+          if (stopMedia[key] && stopMedia[key].url) {
+            URL.revokeObjectURL(stopMedia[key].url);
+          }
+          delete stopMedia[key];
+        });
+        resetAllBtn.classList.add('hidden');
+        renderStopToPlatform(TransitState.currentStopIndex);
+        showToast('All stops reset');
+      });
+
+      // Preview Mode Toggle
       previewToggle.addEventListener('click', () => {
         const isPreview = document.body.classList.toggle('preview-mode');
         previewToggle.setAttribute('aria-pressed', String(isPreview));
-        previewLabel.textContent = isPreview ? 'Edit Mode' : 'Preview Mode';
+        previewLabel.textContent = isPreview ? 'Preview Mode: On' : 'Preview Mode: Off';
 
         document.querySelectorAll('[contenteditable]').forEach((el) => {
           el.setAttribute('contenteditable', String(!isPreview));
         });
 
         if (isPreview) {
-          previewDot.classList.remove('bg-amberTimestamp');
+          previewDot.classList.remove('bg-[#FCCC0A]');
           previewDot.classList.add('bg-creamNote');
-          showToast('Preview Mode');
+          showToast('Preview Mode: On');
         } else {
-          previewDot.classList.add('bg-amberTimestamp');
+          previewDot.classList.add('bg-[#FCCC0A]');
           previewDot.classList.remove('bg-creamNote');
-          showToast('Edit Mode');
+          showToast('Preview Mode: Off');
         }
+      });
+
+      // Ambient Subway Audio Toggle
+      soundToggle.addEventListener('click', () => {
+        const active = SubwayAudio.toggle();
+        soundToggle.setAttribute('aria-pressed', String(active));
+        soundLabel.textContent = active ? 'Sound: On' : 'Sound: Off';
+        if (active) {
+          soundDot.classList.remove('bg-stoneMuted');
+          soundDot.classList.add('bg-[#FCCC0A]');
+          showToast('Subway field audio on');
+        } else {
+          soundDot.classList.add('bg-stoneMuted');
+          soundDot.classList.remove('bg-[#FCCC0A]');
+        }
+      });
+
+      // Populate 9 Overhead Station LED Dots (Clicking any dot auto-rides to that stop)
+      const dotsWrap = document.getElementById('overhead-station-dots');
+      STOPS.forEach((stop, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = String(idx);
+        btn.title = `${stop.station} (${stop.time})`;
+        btn.setAttribute('aria-label', `Ride to ${stop.station}`);
+        btn.className = 'overhead-dot w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-filmEdge border border-stoneMuted/60 transition-all duration-200 cursor-pointer hover:scale-125 shrink-0';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          rideToStop(idx);
+        });
+        dotsWrap.appendChild(btn);
       });
     }
 
     /**
-     * Initialize Scroll Reveals & Hairline Top Reading Progress Indicator
+     * Initiate Auto-Ride to a Specific Station Stop (via Overhead FIND LED Dot Click)
      */
-    window.addEventListener('DOMContentLoaded', () => {
-      buildEssayStream();
-      initInteractiveSlots();
+    function rideToStop(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= STOPS.length) return;
+      if (Math.abs(TransitState.position - targetIdx) < 0.01 && TransitState.velocity === 0) {
+        return;
+      }
+      TransitState.targetStopIndex = targetIdx;
+      TransitState.isHolding = false;
+      TransitState.hasDepartedOnce = true;
+    }
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
+    /**
+     * Press-and-Hold Physics & Automatic Next-Station Stop Engine
+     * - Hold anywhere on carriage interior, hold bottom button, or hold Spacebar to depart.
+     * - Automatically decelerates and comes to a full stop at the next station along the 9-stop Q line,
+     *   then slides the double doors open so you never overshoot a platform.
+     */
+    function initHoldTransitEngine() {
+      const viewport = document.getElementById('subway-viewport');
+      const holdBtn = document.getElementById('hold-ride-btn');
+      const holdLabel = document.getElementById('hold-ride-label');
+      const holdDot = document.getElementById('hold-ride-dot');
+      const doorLeft = document.getElementById('door-left');
+      const doorRight = document.getElementById('door-right');
+      const platformCard = document.getElementById('platform-station-card');
+      const platformGlow = document.getElementById('platform-ambient-glow');
+      const boardingIntro = document.getElementById('boarding-intro-overlay');
+      const statusBadge = document.getElementById('transit-status-badge');
+      const statusText = document.getElementById('route-status-text');
+      const routeFill = document.getElementById('overhead-route-fill');
+      const progressBar = document.getElementById('journey-progress-bar');
+      const overheadDots = Array.from(document.querySelectorAll('.overhead-dot'));
+
+      function startHold() {
+        const lightbox = document.getElementById('screening-lightbox');
+        if (!lightbox.classList.contains('hidden')) return;
+
+        // Ignore fresh hold triggers while already rolling into the next station
+        if (Math.abs(TransitState.velocity) > 0.001) return;
+
+        const maxPos = STOPS.length - 1;
+        const currentIdx = Math.min(maxPos, Math.max(0, Math.round(TransitState.position)));
+        // Lock onto the very next stop ahead (or wrap back to Stop 01 from Stop 09)
+        const nextStop = currentIdx >= maxPos ? 0 : currentIdx + 1;
+
+        TransitState.targetStopIndex = nextStop;
+        TransitState.brakeTargetStop = nextStop;
+        TransitState.isHolding = true;
+        TransitState.hasDepartedOnce = true;
+      }
+
+      function endHold() {
+        TransitState.isHolding = false;
+      }
+
+      // Hold button events
+      holdBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        startHold();
+      });
+
+      // Press-and-hold anywhere on carriage interior (excluding buttons, editable text, and open platform frame)
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.target.closest('button, [contenteditable="true"], #platform-frame, input')) return;
+        startHold();
+      });
+
+      window.addEventListener('pointerup', endHold);
+      window.addEventListener('pointercancel', endHold);
+      window.addEventListener('blur', endHold);
+
+      // Spacebar Press-and-Hold Support (when lightbox is closed & not typing in contenteditable)
+      window.addEventListener('keydown', (e) => {
+        const lightbox = document.getElementById('screening-lightbox');
+        if (!lightbox.classList.contains('hidden')) return;
+        if (e.target && e.target.isContentEditable) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (!e.repeat) startHold();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') {
+          endHold();
+        }
+      });
+
+      const MAX_SPEED = 0.56;      // stops per second
+      const ACCEL = 0.58;          // responsive acceleration
+      const BRAKE_DECEL = 0.68;    // smooth station approach braking
+      const DOOR_SPEED = 2.6;      // door slide rate per second
+
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) * 0.001);
+        lastTime = now;
+
+        const maxPos = STOPS.length - 1;
+
+        // 1. Automatic Next-Station Stop Kinematics (Always decelerates and stops cleanly at targetStopIndex)
+        if (TransitState.targetStopIndex !== null) {
+          const diff = TransitState.targetStopIndex - TransitState.position;
+          const dist = Math.abs(diff);
+          const dir = Math.sign(diff);
+
+          if (dist <= 0.004) {
+            // Arrived at the station platform -> snap to exact stop & set velocity = 0 so doors open automatically!
+            TransitState.position = TransitState.targetStopIndex;
+            TransitState.velocity = 0;
+            TransitState.targetStopIndex = null;
+            TransitState.brakeTargetStop = null;
+            TransitState.isHolding = false;
+          } else if (TransitState.doorsOpen > 0.02) {
+            // Close & lock double doors completely before departing platform
+            TransitState.velocity = 0;
+          } else {
+            // Smooth bell-curve speed profile: accelerates out of station, then automatically brakes into the next stop
+            const desiredSpeed = Math.min(MAX_SPEED, Math.max(0.085, dist * 1.65)) * dir;
+            if (TransitState.velocity < desiredSpeed) {
+              TransitState.velocity = Math.min(desiredSpeed, TransitState.velocity + ACCEL * dt);
+            } else {
+              TransitState.velocity = Math.max(desiredSpeed, TransitState.velocity - BRAKE_DECEL * dt);
             }
-          });
-        },
-        { rootMargin: '80px 0px 80px 0px', threshold: 0.05 }
-      );
+          }
+        } else {
+          TransitState.velocity = 0;
+        }
 
-      document.querySelectorAll('.essay-reveal').forEach((el) => observer.observe(el));
+        // 2. Advance Position & Trigger Rail-Joint Clacks
+        if (TransitState.velocity !== 0) {
+          const prevPos = TransitState.position;
+          const nextPos = TransitState.position + TransitState.velocity * dt;
 
-      const thread = document.getElementById('reading-thread');
-      window.addEventListener(
-        'scroll',
-        () => {
-          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-          thread.style.width = `${pct}%`;
-        },
-        { passive: true }
-      );
+          if (TransitState.targetStopIndex !== null) {
+            const dir = Math.sign(TransitState.velocity);
+            if ((dir > 0 && nextPos >= TransitState.targetStopIndex) || (dir < 0 && nextPos <= TransitState.targetStopIndex)) {
+              TransitState.position = TransitState.targetStopIndex;
+              TransitState.velocity = 0;
+              TransitState.targetStopIndex = null;
+              TransitState.brakeTargetStop = null;
+              TransitState.isHolding = false;
+            } else {
+              TransitState.position = Math.min(maxPos, Math.max(0, nextPos));
+            }
+          } else {
+            TransitState.position = Math.min(maxPos, Math.max(0, nextPos));
+          }
+
+          TransitState.lastClackAccum += Math.abs(TransitState.position - prevPos);
+          if (TransitState.lastClackAccum >= 0.34) {
+            TransitState.lastClackAccum = 0;
+            SubwayAudio.playRailClack();
+          }
+        }
+
+        const normSpeed = Math.min(1, Math.abs(TransitState.velocity) / MAX_SPEED);
+        SubwayAudio.updateSpeed(normSpeed);
+
+        // 3. Swap Platform Station Data Behind Closed Doors When Crossing Midpoints
+        const nearestIdx = Math.min(STOPS.length - 1, Math.max(0, Math.round(TransitState.position)));
+        if (nearestIdx !== TransitState.currentStopIndex && TransitState.doorsOpen < 0.05) {
+          TransitState.currentStopIndex = nearestIdx;
+          renderStopToPlatform(nearestIdx);
+        }
+
+        // 4. STRICT MOTION-LOCKED DOOR KINEMATICS
+        // Doors can ONLY open when train velocity === 0 and train is aligned at a station stop.
+        const wantsDeparture = TransitState.targetStopIndex !== null;
+        const isStoppedAtStation = TransitState.velocity === 0 && Math.abs(TransitState.position - nearestIdx) < 0.005;
+
+        if (!isStoppedAtStation || wantsDeparture) {
+          if (TransitState.doorsOpen > 0.85 && TransitState.doorPhase === 'open') {
+            TransitState.doorPhase = 'closing';
+            SubwayAudio.playDoorChime(false);
+          }
+          TransitState.doorsOpen = Math.max(0, TransitState.doorsOpen - DOOR_SPEED * dt);
+          if (TransitState.doorsOpen === 0) {
+            TransitState.doorPhase = 'locked';
+          }
+        } else {
+          if (TransitState.doorsOpen < 0.15 && (TransitState.doorPhase === 'locked' || TransitState.doorPhase === 'closing')) {
+            TransitState.doorPhase = 'opening';
+            SubwayAudio.playDoorChime(true);
+          }
+          TransitState.doorsOpen = Math.min(1, TransitState.doorsOpen + DOOR_SPEED * dt);
+          if (TransitState.doorsOpen === 1) {
+            TransitState.doorPhase = 'open';
+          }
+        }
+
+        // Smooth cubic ease for door panel translation
+        const d = TransitState.doorsOpen;
+        const easedDoors = d * d * (3 - 2 * d);
+        const slidePct = easedDoors * 94;
+        doorLeft.style.transform = `translate3d(-${slidePct}%, 0, 0)`;
+        doorRight.style.transform = `translate3d(${slidePct}%, 0, 0)`;
+
+        // 5. Platform Station Card & Tile Wall Visibility:
+        // Strictly hidden (opacity: 0, visibility: hidden) whenever doors are closed (doorsOpen <= 0.04)
+        // so looking through the closed door windows shows ONLY the outside world!
+        const isDoorOpening = TransitState.doorsOpen > 0.04;
+        const cardFade = isDoorOpening ? Math.min(1, (easedDoors - 0.02) / 0.85) : 0;
+        const platformScale = 0.95 + cardFade * 0.05;
+        platformCard.style.transform = `scale(${platformScale.toFixed(4)})`;
+        platformCard.style.opacity = String(cardFade.toFixed(3));
+        platformCard.style.visibility = isDoorOpening ? 'visible' : 'hidden';
+        platformCard.style.pointerEvents = easedDoors > 0.45 && TransitState.velocity === 0 ? 'auto' : 'none';
+        platformGlow.style.opacity = String((cardFade * 0.96).toFixed(3));
+        platformGlow.style.visibility = isDoorOpening ? 'visible' : 'hidden';
+
+        // Fade initial boarding overlay once train departs
+        if (boardingIntro) {
+          const introOpacity = TransitState.hasDepartedOnce
+            ? Math.max(0, 1 - TransitState.position * 4)
+            : 1;
+          boardingIntro.style.opacity = String(introOpacity);
+        }
+
+        // 6. Update Overhead MTA FIND LED Display, Progress Thread & Hold Pill Label
+        const totalPct = maxPos > 0 ? (TransitState.position / maxPos) * 100 : 0;
+        progressBar.style.width = `${totalPct}%`;
+        routeFill.style.width = `${(TransitState.position / maxPos) * 92}%`;
+
+        const activeStop = STOPS[nearestIdx];
+        const nextIdx = TransitState.targetStopIndex !== null
+          ? TransitState.targetStopIndex
+          : Math.min(maxPos, nearestIdx + 1);
+        const upcomingStop = STOPS[nextIdx];
+
+        if (isStoppedAtStation && easedDoors > 0.45) {
+          statusBadge.textContent = 'THIS IS';
+          statusBadge.className = 'font-mono text-[8.5px] sm:text-[10px] font-medium tracking-[0.14em] uppercase text-[#FCCC0A] shrink-0 whitespace-nowrap';
+          statusText.textContent = `${activeStop.station} — ${activeStop.time}`;
+        } else if (TransitState.doorPhase === 'closing' && TransitState.doorsOpen > 0) {
+          statusBadge.textContent = 'STAND CLEAR';
+          statusBadge.className = 'font-mono text-[8.5px] sm:text-[10px] font-medium tracking-[0.14em] uppercase text-[#FF5A36] shrink-0 whitespace-nowrap';
+          statusText.textContent = 'CLOSING DOORS';
+        } else {
+          statusBadge.textContent = 'NEXT STOP';
+          statusBadge.className = 'font-mono text-[8.5px] sm:text-[10px] font-medium tracking-[0.14em] uppercase text-[#FFAE34] shrink-0 whitespace-nowrap';
+          statusText.textContent = `${upcomingStop.station} — ${upcomingStop.time}`;
+        }
+
+        // Update Tactile Bottom Hold Pill State
+        if (TransitState.targetStopIndex !== null) {
+          holdBtn.classList.remove('hold-pill-idle');
+          holdBtn.classList.add('bg-[#FCCC0A]', 'text-[#111111]', 'border-white');
+          holdBtn.classList.remove('bg-[#141A24]/95', 'text-white');
+          holdDot.classList.remove('bg-[#FCCC0A]');
+          holdDot.classList.add('bg-[#111111]', 'scale-125');
+          holdLabel.textContent = `EN ROUTE · STOPPING AT ${upcomingStop.station}`;
+        } else {
+          holdBtn.classList.add('hold-pill-idle', 'bg-[#141A24]/95', 'text-white');
+          holdBtn.classList.remove('bg-[#FCCC0A]', 'text-[#111111]', 'border-white');
+          holdDot.classList.add('bg-[#FCCC0A]');
+          holdDot.classList.remove('bg-[#FFAE34]', 'bg-[#111111]', 'scale-125');
+          holdLabel.textContent = nearestIdx === maxPos
+            ? 'LAST STOP (09/09) · HOLD TO RETURN TO STOP 01'
+            : `HOLD TO DEPART · NEXT: ${upcomingStop.station}`;
+        }
+
+        overheadDots.forEach((dot, idx) => {
+          if (idx === nearestIdx && isStoppedAtStation) {
+            dot.classList.add('bg-[#FF4B2B]', 'border-[#FFCF70]', 'scale-125');
+            dot.classList.remove('bg-filmEdge', 'bg-[#FCCC0A]', 'border-stoneMuted/60');
+          } else if (idx <= TransitState.position) {
+            dot.classList.add('bg-[#FCCC0A]', 'border-[#FCCC0A]');
+            dot.classList.remove('bg-filmEdge', 'bg-[#FF4B2B]', 'border-stoneMuted/60', 'border-[#FFCF70]', 'scale-125');
+          } else {
+            dot.classList.add('bg-filmEdge', 'border-stoneMuted/60');
+            dot.classList.remove('bg-[#FCCC0A]', 'bg-[#FF4B2B]', 'border-[#FCCC0A]', 'border-[#FFCF70]', 'scale-125');
+          }
+        });
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initTransitCanvas();
+      initPlatformAndControls();
+      initLightboxControls();
+      renderStopToPlatform(0);
+      initHoldTransitEngine();
     });
   </script>
 </body>
